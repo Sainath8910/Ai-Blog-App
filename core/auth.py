@@ -1,3 +1,5 @@
+from supabase import AuthApiError
+
 from core.supabase import auth_client
 
 
@@ -22,14 +24,13 @@ def verify_token(access_token):
     """
 
     try:
-
         response = auth_client.auth.get_user(access_token)
+    except AuthApiError as error:
+        if error.status == 401:
+            return None
+        raise
 
-        return response.user
-
-    except Exception:
-
-        return None
+    return response.user
 
 
 def authenticate_request(request):

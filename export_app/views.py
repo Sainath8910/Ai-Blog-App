@@ -5,12 +5,15 @@ from blogs.models import Blog
 from .services.markdown_exporter import MarkdownExporter
 from io import BytesIO
 from .services.docx_exporter import DocxExporter
+from core.decorators import login_required
 
+@login_required
 def export_markdown(request, blog_id):
 
     blog = get_object_or_404(
         Blog.objects.prefetch_related("chapters"),
         pk=blog_id,
+        user_id=request.user["id"],
         is_deleted=False,
     )
 
@@ -30,6 +33,7 @@ def export_markdown(request, blog_id):
     return response
 
 
+@login_required
 def export_html(request, blog_id):
 
     blog = get_object_or_404(
@@ -37,6 +41,8 @@ def export_html(request, blog_id):
         Blog.objects.prefetch_related("chapters"),
 
         pk=blog_id,
+
+        user_id=request.user["id"],
 
         is_deleted=False,
 
@@ -64,6 +70,7 @@ def export_html(request, blog_id):
 
 
 
+@login_required
 def export_docx(request, blog_id):
 
     blog = get_object_or_404(
@@ -71,6 +78,8 @@ def export_docx(request, blog_id):
         Blog.objects.prefetch_related("chapters"),
 
         pk=blog_id,
+
+        user_id=request.user["id"],
 
         is_deleted=False,
 

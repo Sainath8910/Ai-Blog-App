@@ -6,6 +6,10 @@ Signing In...
 
 {% block auth_content %}
 
+<div class="hidden">
+    {% csrf_token %}
+</div>
+
 <div class="text-center">
 
     <div class="mx-auto w-20 h-20 rounded-3xl bg-blue-600 flex items-center justify-center text-white text-3xl font-bold">
@@ -51,7 +55,17 @@ Signing In...
 
     try {
 
-        console.log("OAuth Callback Started");
+        const callbackParams = new URLSearchParams(window.location.search);
+        const authError = callbackParams.get("error_description");
+        const authErrorCode = callbackParams.get("error_code");
+
+        if (authError) {
+            throw new Error(
+                authErrorCode
+                    ? `${authError} (${authErrorCode})`
+                    : authError
+            );
+        }
 
         const {
 
@@ -60,8 +74,6 @@ Signing In...
             error,
 
         } = await window.supabaseClient.auth.getSession();
-
-        console.log(data);
 
         if (error) {
 

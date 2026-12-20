@@ -192,7 +192,12 @@ class DashboardView(TemplateView):
 @login_required
 def blog_detail(request, blog_id):
 
-    blog = BlogRepository.get_blog(blog_id)
+    blog = get_object_or_404(
+        Blog.objects.prefetch_related("chapters"),
+        id=blog_id,
+        user_id=request.user["id"],
+        is_deleted=False,
+    )
 
     return render(
 

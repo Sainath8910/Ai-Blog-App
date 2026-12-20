@@ -1,12 +1,16 @@
+import json
+import logging
+
+import httpx
+from supabase import AuthError
+
 from django.shortcuts import render
 from django.http import JsonResponse
 from core.decorators import anonymous_required
-import json
 from django.views.decorators.http import require_POST
 from core.auth import verify_token
-from django.views.decorators.csrf import csrf_exempt
-from django.conf import settings
-from core.decorators import anonymous_required
+
+logger = logging.getLogger(__name__)
 
 @anonymous_required
 def login_view(request):
@@ -42,98 +46,67 @@ def session_view(request):
         }
     )
 
-@csrf_exempt
 @require_POST
 def create_session(request):
 
+    if request.content_type != "application/json":
+        return JsonResponse(
+            {"success": False, "message": "Expected a JSON request."},
+            status=400,
+        )
+
     try:
-
         body = json.loads(request.body)
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return JsonResponse(
+            {"success": False, "message": "Invalid JSON request body."},
+            status=400,
+        )
 
-        access_token = body.get("access_token")
+    if not isinstance(body, dict):
+        return JsonResponse(
+            {"success": False, "message": "Invalid request body."},
+            status=400,
+        )
 
-        if not access_token:
+    access_token = body.get("access_token")
+    if not isinstance(access_token, str) or not access_token.strip():
+        return JsonResponse(
+            {"success": False, "message": "Access token missing."},
+            status=400,
+        )
 
-            return JsonResponse(
-
-                {
-
-                    "success": False,
-
-                    "message": "Access token missing."
-
-                },
-
-                status=400
-
-            )
-
+    try:
         user = verify_token(access_token)
-
-        if user is None:
-
-            return JsonResponse(
-
-                {
-
-                    "success": False,
-
-                    "message": "Invalid access token."
-
-                },
-
-                status=401
-
-            )
-
-        request.session["user"] = {
-
-            "id": str(user.id),
-
-            "email": user.email,
-
-        }
-
-        request.session["access_token"] = access_token
-
-        request.session.save()
-        """print("=" * 50)
-        print("create_session called")
-        print("Access Token:", access_token[:20], "...")
-        print("User:", user)"""
+    except (AuthError, httpx.HTTPError):
+        logger.exception("Supabase access-token verification failed.")
         return JsonResponse(
-
-            {
-
-                "success": True,
-
-                "user": {
-
-                    "id": str(user.id),
-
-                    "email": user.email,
-
-                }
-
-            }
-
+            {"success": False, "message": "Unable to verify access token."},
+            status=503,
         )
 
-    except Exception as e:
-
+    if user is None:
         return JsonResponse(
+            {"success": False, "message": "Invalid access token."},
+            status=401,
+        )
 
-            {
+    request.session.cycle_key()
+    request.session["user"] = {
+        "id": str(user.id),
+        "email": user.email,
+    }
+    request.session["access_token"] = access_token
 
-                "success": False,
-
-                "message": str(e),
-
+    return JsonResponse(
+        {
+            "success": True,
+            "user": {
+                "id": str(user.id),
+                "email": user.email,
             },
-
-            status=500
-
-        )
+        }
+    )
 
 
 @require_POST
