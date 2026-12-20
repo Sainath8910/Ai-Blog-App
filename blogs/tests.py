@@ -288,6 +288,8 @@ class NotificationAccessTests(TestCase):
         )
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["unread_count"], 0)
+        self.other_notification.refresh_from_db()
+        self.assertIsNone(self.other_notification.read_at)
 
     def test_generation_notifications_include_the_owned_blog_link(self):
         blog = Blog.objects.create(

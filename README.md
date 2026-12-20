@@ -1,5 +1,7 @@
 # 🤖 AI Blog App
 
+**Live application:** [https://ai-blog-app-6cin.onrender.com](https://ai-blog-app-6cin.onrender.com)
+
 A full-stack web application that leverages artificial intelligence to generate, manage, and publish blog content. This application combines Python backend processing with a responsive HTML/CSS frontend to provide an intuitive platform for AI-powered content creation.
 
 ---
