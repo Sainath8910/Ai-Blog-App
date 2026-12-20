@@ -12,6 +12,11 @@ from .views import (
     regenerate_image,
     regenerate_chapter,
     regenerate_entire_blog,
+    generation_progress,
+    deleted_blogs,
+    restore_blog,
+    notifications,
+    notification_actions,
 )
 
 app_name = "blogs"
@@ -21,8 +26,21 @@ urlpatterns = [
     path("", DashboardView.as_view(), name="dashboard"),
 
     path("generate/", GenerateBlogView.as_view(), name="generate"),
+    path(
+        "generation/<uuid:generation_id>/progress/",
+        generation_progress,
+        name="generation_progress",
+    ),
 
     path("my/", my_blogs, name="my_blogs"),
+    path("notifications/", notifications, name="notifications"),
+    path(
+        "notifications/actions/",
+        notification_actions,
+        name="notification_actions",
+    ),
+    path("deleted/", deleted_blogs, name="deleted_blogs"),
+    path("<int:blog_id>/restore/", restore_blog, name="restore"),
 
     path("regenerate/paragraph/", regenerate_paragraph, name="regenerate_paragraph"),
 

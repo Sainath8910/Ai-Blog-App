@@ -1,3 +1,4 @@
+from collections.abc import Callable
 import time
 import uuid
 
@@ -26,18 +27,23 @@ class BlogService:
         request: BlogRequest,
         user_id: str,
         generation_uuid,
+        progress_callback: Callable[[str, dict[str, object]], None] | None = None,
     ):
         """
         Generate the complete AI blog (content + images),
         but DO NOT save it to the database.
         """
 
-        blog = self.pipeline.generate(request)
+        blog = self.pipeline.generate(
+            request,
+            progress_callback=progress_callback,
+        )
 
         blog = self.image_service.generate_images(
             blog=blog,
             user_id=user_id,
             generation_uuid=generation_uuid,
+            progress_callback=progress_callback,
         )
 
         return blog
@@ -46,6 +52,7 @@ class BlogService:
         self,
         request: BlogRequest,
         user_id: str,
+        progress_callback: Callable[[str, dict[str, object]], None] | None = None,
     ):
 
         generation_uuid = uuid.uuid4()
@@ -56,6 +63,7 @@ class BlogService:
             request=request,
             user_id=user_id,
             generation_uuid=generation_uuid,
+            progress_callback=progress_callback,
         )
 
         end = time.perf_counter()

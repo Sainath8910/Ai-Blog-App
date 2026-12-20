@@ -155,7 +155,7 @@ class Blog(models.Model):
 
     image_provider = models.CharField(
         max_length=50,
-        default="pollinations"
+        default="cloudflare_flux_schnell"
     )
 
     generation_time = models.FloatField(
@@ -217,6 +217,73 @@ class Blog(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class GenerationProgress(models.Model):
+    STATUS_CHOICES = [
+        ("running", "Running"),
+        ("completed", "Completed"),
+        ("failed", "Failed"),
+    ]
+
+    STAGE_CHOICES = [
+        ("starting", "Starting"),
+        ("writing", "Writing"),
+        ("images", "Generating images"),
+        ("saving", "Saving images"),
+        ("completed", "Completed"),
+        ("failed", "Failed"),
+    ]
+
+    id = models.UUIDField(
+        primary_key=True,
+        default=uuid.uuid4,
+        editable=False,
+    )
+    user_id = models.UUIDField(db_index=True)
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default="running",
+    )
+    stage = models.CharField(
+        max_length=20,
+        choices=STAGE_CHOICES,
+        default="starting",
+    )
+    percent = models.PositiveSmallIntegerField(default=5)
+    message = models.CharField(max_length=255, default="Preparing your brief...")
+    llm_model = models.CharField(max_length=120, blank=True)
+    image_model = models.CharField(max_length=120, blank=True)
+    paragraphs_generated = models.PositiveIntegerField(default=0)
+    images_generated = models.PositiveIntegerField(default=0)
+    images_total = models.PositiveIntegerField(default=0)
+    images_saved = models.PositiveIntegerField(default=0)
+    redirect_url = models.CharField(max_length=500, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+
+class Notification(models.Model):
+    TYPE_CHOICES = [
+        ("generation_success", "Generation completed"),
+        ("generation_failure", "Generation failed"),
+    ]
+
+    id = models.UUIDField(
+        primary_key=True,
+        default=uuid.uuid4,
+        editable=False,
+    )
+    user_id = models.UUIDField(db_index=True)
+    notification_type = models.CharField(max_length=32, choices=TYPE_CHOICES)
+    title = models.CharField(max_length=120)
+    message = models.CharField(max_length=255)
+    url = models.CharField(max_length=500)
+    created_at = models.DateTimeField(auto_now_add=True)
+    read_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
 
 
 class BlogChapter(models.Model):

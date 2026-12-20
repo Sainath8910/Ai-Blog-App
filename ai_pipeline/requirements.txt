@@ -1,6 +1,9 @@
 google-genai
 python-dotenv
 jsonschema
+python-dotenv
+jsonschema
 pydantic
 requests
+python-slugify
 python-slugify

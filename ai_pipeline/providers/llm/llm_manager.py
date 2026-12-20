@@ -8,6 +8,7 @@ Responsible for:
 """
 
 import time
+from collections.abc import Callable
 
 from ai_pipeline.config.settings import (
     PRIMARY_LLM,
@@ -22,8 +23,8 @@ from ai_pipeline.providers.llm.openrouter_llama33_provider import (
 from ai_pipeline.providers.llm.openrouter_deepseek_provider import (
     OpenRouterDeepSeekProvider,
 )
-from ai_pipeline.providers.llm.gemini_20_flash_provider import (
-    Gemini20FlashProvider,
+from ai_pipeline.providers.llm.gemini_36_flash_provider import (
+    Gemini36FlashProvider,
 )
 from ai_pipeline.providers.llm.gemini_25_flash_lite_provider import (
     Gemini25FlashLiteProvider,
@@ -41,7 +42,7 @@ class LLMManager:
         self.registry = {
             "gemini": GeminiProvider(),
             "gemini_flash_lite": Gemini25FlashLiteProvider(),
-            "gemini_20_flash": Gemini20FlashProvider(),
+            "gemini_36_flash": Gemini36FlashProvider(),
             "openrouter": OpenRouterProvider(),
             "openrouter_deepseek": OpenRouterDeepSeekProvider(),
             "openrouter_qwen": OpenRouterQwenProvider(),
@@ -61,6 +62,7 @@ class LLMManager:
         user_prompt: str,
         temperature: float | None = None,
         max_output_tokens: int | None = None,
+        progress_callback: Callable[[str, dict[str, object]], None] | None = None,
     ) -> str:
 
         last_exception = None
@@ -73,6 +75,11 @@ class LLMManager:
                 "Using provider: %s",
                 provider.name,
             )
+            if progress_callback:
+                progress_callback(
+                    "llm_provider",
+                    {"model": getattr(provider, "MODEL", provider.name)},
+                )
 
             for attempt in range(self.max_retries + 1):
 

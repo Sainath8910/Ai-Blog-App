@@ -105,7 +105,7 @@ class BlogRepository:
 
             llm_provider="gemini",
 
-            image_provider="pollinations",
+            image_provider="cloudflare_flux_schnell",
 
         )
 
@@ -214,7 +214,12 @@ class BlogRepository:
         search="",
         category="",
         status="",
+        sort="-created_at",
     ):
+
+        allowed_sorts = {"-created_at", "created_at", "-updated_at", "title"}
+        if sort not in allowed_sorts:
+            sort = "-created_at"
 
         blogs = Blog.objects.filter(
             user_id=user_id,
@@ -245,7 +250,7 @@ class BlogRepository:
                 status=status
             )
 
-        return blogs.order_by("-created_at")
+        return blogs.order_by(sort)
 
     @staticmethod
     @transaction.atomic
@@ -268,9 +273,21 @@ class BlogRepository:
         blog.target_audience = data["target_audience"]
 
         blog.status = data["status"]
-        if "hero" in data:
-
-            blog.hero = data["hero"]
+        for field in (
+            "topic",
+            "blog_type",
+            "length",
+            "keywords",
+            "tags",
+            "hero",
+            "key_takeaways",
+            "faq",
+            "resources",
+            "call_to_action",
+            "conclusion",
+        ):
+            if field in data:
+                setattr(blog, field, data[field])
         blog.save()
 
         # -----------------------------
@@ -291,9 +308,20 @@ class BlogRepository:
 
             chapter.bullet_points = chapter_data["bullet_points"]
 
-            if "image" in chapter_data:
-
-                chapter.image = chapter_data["image"]
+            for field in (
+                "purpose",
+                "numbered_steps",
+                "tips",
+                "warnings",
+                "notes",
+                "examples",
+                "quotes",
+                "code_examples",
+                "tables",
+                "image",
+            ):
+                if field in chapter_data:
+                    setattr(chapter, field, chapter_data[field])
 
             chapter.save()
 

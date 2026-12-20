@@ -1,3 +1,5 @@
+from collections.abc import Callable
+
 from ai_pipeline.pipeline.image_pipeline import ImagePipeline
 from blogs.services.storage_service import StorageService
 
@@ -15,10 +17,9 @@ class ImageService:
         self,
 
         blog,
-
         user_id,
-
         generation_uuid,
+        progress_callback: Callable[[str, dict[str, object]], None] | None = None,
 
     ):
 
@@ -27,7 +28,24 @@ class ImageService:
         then update the blog with public URLs.
         """
 
-        generated_images = self.pipeline.generate(blog)
+        generated_images = self.pipeline.generate(
+            blog,
+            progress_callback=progress_callback,
+        )
+        total_images = len(blog.chapters) + 2
+        images_saved = 0
+
+        if progress_callback:
+            progress_callback("images_saving", {"total": total_images})
+
+        def image_saved() -> None:
+            nonlocal images_saved
+            images_saved += 1
+            if progress_callback:
+                progress_callback(
+                    "image_saved",
+                    {"saved": images_saved, "total": total_images},
+                )
 
         # ------------------------------------------
         # Hero
@@ -46,6 +64,7 @@ class ImageService:
         )
 
         blog.hero.image.path = stored.public_url
+        image_saved()
 
         # ------------------------------------------
         # Chapters
@@ -66,6 +85,7 @@ class ImageService:
             )
 
             chapter.image.path = stored.public_url
+            image_saved()
 
         # ------------------------------------------
         # Conclusion
@@ -84,5 +104,6 @@ class ImageService:
         )
 
         blog.conclusion.image.path = stored.public_url
+        image_saved()
 
         return blog

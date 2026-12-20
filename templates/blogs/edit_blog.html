@@ -8,23 +8,21 @@ Edit Blog
 
 {% csrf_token %}
 
-<div class="max-w-6xl mx-auto px-6 py-8">
+<div class="max-w-6xl mx-auto py-5 sm:py-8">
 
     <!-- ================= HEADER ================= -->
 
-    <div class="flex items-center justify-between mb-8">
+    <div class="flex flex-col gap-4 mb-8 sm:flex-row sm:items-center sm:justify-between">
 
         <div>
 
-            <a
-                href="{% url 'blogs:my_blogs' %}"
-                class="text-blue-600 hover:text-blue-700">
+            <a href="{% url 'blogs:my_blogs' %}" class="text-blue-600 hover:text-blue-700">
 
                 ← Back to My Blogs
 
             </a>
 
-            <h1 class="text-4xl font-bold mt-3">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-3 tracking-tight bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300 bg-clip-text text-transparent">
 
                 Edit Blog
 
@@ -38,15 +36,10 @@ Edit Blog
 
         </div>
 
-        <button
+        <button id="saveButton" type="button"
+            class="inline-flex w-full items-center justify-center sm:w-auto bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-3 rounded-2xl shadow-lg hover:shadow-indigo-500/25 hover:-translate-y-1 transition-all duration-300 font-semibold">
 
-            id="saveButton"
-
-            type="button"
-
-            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl shadow">
-
-            💾 Save Changes
+            <i data-lucide="save" class="w-5 h-5 inline-block -mt-1 mr-1"></i> Save Changes
 
         </button>
 
@@ -54,7 +47,7 @@ Edit Blog
 
     <!-- ================= BLOG DETAILS ================= -->
 
-    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow border p-6">
+    <div class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.1)] border border-slate-200/50 dark:border-slate-700/50 p-5 sm:p-8 hover:shadow-xl transition-all duration-300">
 
         <h2 class="text-2xl font-semibold mb-6">
 
@@ -72,13 +65,7 @@ Edit Blog
 
                 </label>
 
-                <input
-
-                    id="title"
-
-                    value="{{ blog.title }}"
-
-                    class="mt-2 w-full border rounded-xl p-3">
+                <input id="title" value="{{ blog.title }}" class="mt-2 w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-4 bg-white/50 dark:bg-slate-950/50 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-inner outline-none">
 
             </div>
 
@@ -90,13 +77,8 @@ Edit Blog
 
                 </label>
 
-                <textarea
-
-                    id="description"
-
-                    rows="5"
-
-                    class="mt-2 w-full border rounded-xl p-3">{{ blog.description }}</textarea>
+                <textarea id="description" rows="5"
+                    class="mt-2 w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-4 bg-white/50 dark:bg-slate-950/50 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-inner outline-none">{{ blog.description }}</textarea>
 
             </div>
 
@@ -104,13 +86,7 @@ Edit Blog
 
                 <label>Category</label>
 
-                <input
-
-                    id="category"
-
-                    value="{{ blog.category }}"
-
-                    class="mt-2 w-full border rounded-xl p-3">
+                <input id="category" value="{{ blog.category }}" class="mt-2 w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-4 bg-white/50 dark:bg-slate-950/50 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-inner outline-none">
 
             </div>
 
@@ -118,13 +94,7 @@ Edit Blog
 
                 <label>Language</label>
 
-                <input
-
-                    id="language"
-
-                    value="{{ blog.language }}"
-
-                    class="mt-2 w-full border rounded-xl p-3">
+                <input id="language" value="{{ blog.language }}" class="mt-2 w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-4 bg-white/50 dark:bg-slate-950/50 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-inner outline-none">
 
             </div>
 
@@ -132,13 +102,7 @@ Edit Blog
 
                 <label>Tone</label>
 
-                <input
-
-                    id="tone"
-
-                    value="{{ blog.tone }}"
-
-                    class="mt-2 w-full border rounded-xl p-3">
+                <input id="tone" value="{{ blog.tone }}" class="mt-2 w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-4 bg-white/50 dark:bg-slate-950/50 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-inner outline-none">
 
             </div>
 
@@ -146,13 +110,31 @@ Edit Blog
 
                 <label>Target Audience</label>
 
-                <input
+                <input id="targetAudience" value="{{ blog.target_audience }}" class="mt-2 w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-4 bg-white/50 dark:bg-slate-950/50 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-inner outline-none">
 
-                    id="targetAudience"
+            </div>
 
-                    value="{{ blog.target_audience }}"
+            <div>
 
-                    class="mt-2 w-full border rounded-xl p-3">
+                <label>Topic</label>
+
+                <input id="topic" value="{{ blog.topic }}" class="mt-2 w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-4 bg-white/50 dark:bg-slate-950/50 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-inner outline-none">
+
+            </div>
+
+            <div>
+
+                <label>Blog Type</label>
+
+                <input id="blogType" value="{{ blog.blog_type }}" class="mt-2 w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-4 bg-white/50 dark:bg-slate-950/50 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-inner outline-none">
+
+            </div>
+
+            <div>
+
+                <label>Length</label>
+
+                <input id="blogLength" value="{{ blog.length }}" class="mt-2 w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-4 bg-white/50 dark:bg-slate-950/50 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-inner outline-none">
 
             </div>
 
@@ -160,24 +142,17 @@ Edit Blog
 
                 <label>Status</label>
 
-                <select
+                <select id="status" class="mt-2 w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-4 bg-white/50 dark:bg-slate-950/50 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-inner outline-none">
 
-                    id="status"
-
-                    class="mt-2 w-full border rounded-xl p-3">
-
-                    <option value="draft"
-                    {% if blog.status == "draft" %}selected{% endif %}>
+                    <option value="draft" {% if blog.status == "draft" %}selected{% endif %}>
                         Draft
                     </option>
 
-                    <option value="published"
-                    {% if blog.status == "published" %}selected{% endif %}>
+                    <option value="published" {% if blog.status == "published" %}selected{% endif %}>
                         Published
                     </option>
 
-                    <option value="archived"
-                    {% if blog.status == "archived" %}selected{% endif %}>
+                    <option value="archived" {% if blog.status == "archived" %}selected{% endif %}>
                         Archived
                     </option>
 
@@ -189,13 +164,8 @@ Edit Blog
 
                 <label>Generation Version</label>
 
-                <input
-
-                    disabled
-
-                    value="v{{ blog.generation_version }}"
-
-                    class="mt-2 w-full rounded-xl p-3 bg-slate-100 dark:bg-slate-800">
+                <input disabled value="v{{ blog.generation_version }}"
+                    class="mt-2 w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-4 bg-slate-100/50 dark:bg-slate-800/50 shadow-inner cursor-not-allowed outline-none">
 
             </div>
 
@@ -203,11 +173,88 @@ Edit Blog
 
     </div>
 
+    <!-- ================= OTHER BLOG CONTENT ================= -->
+
+    <section id="blogContentEditor" class="mt-8 rounded-3xl border border-slate-200/50 bg-white/80 p-5 shadow dark:border-slate-700/50 dark:bg-slate-900/80 sm:p-8">
+
+        <h2 class="text-2xl font-semibold">Blog Sections</h2>
+        <p class="mt-2 text-sm text-slate-500">Optional sections stay visible here. Add entries only for the content you want to include.</p>
+
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
+            <div>
+                <label for="heroSubtitle" class="font-medium">Hero Subtitle</label>
+                <textarea id="heroSubtitle" rows="3" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-4 dark:border-slate-700 dark:bg-slate-950/50"></textarea>
+            </div>
+            <div>
+                <label for="heroSummary" class="font-medium">Hero Summary</label>
+                <textarea id="heroSummary" rows="3" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-4 dark:border-slate-700 dark:bg-slate-950/50"></textarea>
+            </div>
+            <div>
+                <label for="heroAltText" class="font-medium">Hero Image Description</label>
+                <textarea id="heroAltText" rows="3" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-4 dark:border-slate-700 dark:bg-slate-950/50"></textarea>
+            </div>
+            <div>
+                <label for="keywords" class="font-medium">Keywords</label>
+                <textarea id="keywords" rows="3" placeholder="One keyword per line" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-4 dark:border-slate-700 dark:bg-slate-950/50"></textarea>
+            </div>
+            <div>
+                <label for="tags" class="font-medium">Tags</label>
+                <textarea id="tags" rows="3" placeholder="One tag per line" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-4 dark:border-slate-700 dark:bg-slate-950/50"></textarea>
+            </div>
+
+            <div class="md:col-span-2">
+                <div class="flex items-center justify-between gap-3">
+                    <h3 class="font-semibold">Key Takeaways</h3>
+                    <button type="button" class="add-entry-button rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40" data-add-entry="key_takeaways">Add takeaway</button>
+                </div>
+                <div class="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2" data-entry-list="key_takeaways"></div>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between gap-3">
+                    <h3 class="font-semibold">Frequently Asked Questions</h3>
+                    <button type="button" class="add-entry-button rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40" data-add-entry="faq">Add question</button>
+                </div>
+                <div class="mt-3 space-y-3" data-entry-list="faq"></div>
+            </div>
+
+            <div class="md:col-span-2">
+                <h3 class="font-semibold">Resources</h3>
+                <p class="mt-1 text-xs text-slate-500">Add one item per line in each group. Existing resource cards remain editable below when present.</p>
+                <div id="resourceCategories" class="mt-3 grid gap-4 md:grid-cols-3">
+                    <div><label for="officialDocs" class="text-sm font-medium">Official documentation</label><textarea id="officialDocs" rows="4" class="resource-category mt-1 w-full rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50" data-resource-category="official_docs"></textarea></div>
+                    <div><label for="recommendedTools" class="text-sm font-medium">Recommended tools</label><textarea id="recommendedTools" rows="4" class="resource-category mt-1 w-full rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50" data-resource-category="recommended_tools"></textarea></div>
+                    <div><label for="furtherReading" class="text-sm font-medium">Further reading</label><textarea id="furtherReading" rows="4" class="resource-category mt-1 w-full rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50" data-resource-category="further_reading"></textarea></div>
+                </div>
+                <div id="resourceCardsEditor" class="mt-4 hidden">
+                    <div class="flex items-center justify-between gap-3">
+                        <h4 class="text-sm font-semibold">Resource cards</h4>
+                        <button type="button" class="add-entry-button rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40" data-add-entry="resources">Add resource</button>
+                    </div>
+                    <div class="mt-3 space-y-3" data-entry-list="resources"></div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="font-semibold">Call to Action</h3>
+                <div class="mt-3 space-y-3">
+                    <input id="ctaType" type="text" placeholder="Action type (optional)" aria-label="Call to action type" class="w-full rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50">
+                    <input id="ctaTitle" type="text" placeholder="Heading" aria-label="Call to action heading" class="w-full rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50">
+                    <textarea id="ctaDescription" rows="3" placeholder="Description" aria-label="Call to action description" class="w-full rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50"></textarea>
+                    <input id="ctaButtonText" type="text" placeholder="Button text" aria-label="Call to action button text" class="w-full rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50">
+                    <input id="ctaButtonLink" type="url" placeholder="Button destination (optional)" aria-label="Call to action button destination" class="w-full rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50">
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
     <!-- ================= HERO IMAGE ================= -->
 
-    <div class="mt-8 bg-white dark:bg-slate-900 rounded-2xl shadow border p-6">
+    <div class="mt-8 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.1)] border border-slate-200/50 dark:border-slate-700/50 p-5 sm:p-8 hover:shadow-xl transition-all duration-300">
 
-        <div class="flex items-center justify-between mb-5">
+        <div class="flex flex-col gap-4 mb-5 sm:flex-row sm:items-center sm:justify-between">
 
             <div>
 
@@ -225,13 +272,10 @@ Edit Blog
 
             </div>
 
-            <button
+            <button type="button"
+                class="regenerate-hero inline-flex w-full items-center justify-center sm:w-auto bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white px-6 py-2.5 rounded-2xl shadow-lg hover:shadow-teal-500/25 hover:-translate-y-0.5 transition-all duration-300 font-medium">
 
-                type="button"
-
-                class="regenerate-hero bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-xl">
-
-                🖼 Regenerate Hero Image
+                <i data-lucide="image" class="w-5 h-5 inline-block -mt-1 mr-1"></i> Regenerate Hero Image
 
             </button>
 
@@ -239,20 +283,15 @@ Edit Blog
 
         {% if blog.hero.image.path %}
 
-        <img
-class="hero-image"
-    src="{{ blog.hero.image.path }}"
-    data-storage-path="{{ blog.hero.image.storage_path }}"
-    data-prompt="{{ blog.hero.image.prompt }}"
-    alt="{{ blog.hero.image.alt_text }}"
-
-            class="rounded-xl w-full border">
+        <img class="hero-image block mx-auto max-h-[60vh] max-w-full rounded-xl border object-contain sm:max-h-[480px]"
+            src="{{ blog.hero.image.path }}"
+            data-storage-path="{{ blog.hero.image.storage_path }}"
+            data-prompt="{{ blog.hero.image.prompt }}" data-provider="{{ blog.hero.image.provider }}"
+            alt="{{ blog.hero.image.alt_text }}">
 
         {% else %}
 
-        <div
-
-            class="border-2 border-dashed rounded-xl py-20 text-center text-slate-500">
+        <div class="hero-image-placeholder border-2 border-dashed rounded-xl py-20 text-center text-slate-500">
 
             No Hero Image
 
@@ -263,305 +302,258 @@ class="hero-image"
     </div>
 
     <!-- ================= CHAPTERS START ================= -->
-     <div class="mt-8 space-y-8">
+    <div class="mt-8 space-y-8">
 
-{% for chapter in chapters %}
+        {% for chapter in chapters %}
 
-<div
+        <div class="chapter-card bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.1)] border border-slate-200/50 dark:border-slate-700/50 p-5 sm:p-8 hover:shadow-xl transition-all duration-300"
+            data-chapter="{{ chapter.id }}">
 
-    class="chapter-card bg-white dark:bg-slate-900 rounded-2xl shadow border p-6"
+            <!-- ====================================== -->
+            <!-- Chapter Header -->
+            <!-- ====================================== -->
 
-    data-chapter="{{ chapter.id }}">
+            <div class="flex flex-col gap-4 mb-6 sm:flex-row sm:items-center sm:justify-between">
 
-    <!-- ====================================== -->
-    <!-- Chapter Header -->
-    <!-- ====================================== -->
+                <div class="flex-1">
 
-    <div class="flex items-center justify-between mb-6">
+                    <p class="text-sm text-slate-500">
 
-        <div class="flex-1">
+                        Chapter {{ chapter.order }}
 
-            <p class="text-sm text-slate-500">
+                    </p>
 
-                Chapter {{ chapter.order }}
+                    <input type="text" class="chapter-title w-full mt-2 text-3xl font-bold bg-transparent outline-none"
+                        data-chapter="{{ chapter.id }}" value="{{ chapter.title }}">
 
-            </p>
+                </div>
 
-            <input
+                <button type="button"
+                    class="regenerate-chapter inline-flex w-full items-center justify-center sm:w-auto bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-700 hover:to-purple-700 text-white px-6 py-2.5 rounded-2xl shadow-lg hover:shadow-purple-500/25 hover:-translate-y-0.5 transition-all duration-300 font-medium"
+                    data-chapter="{{ chapter.id }}">
 
-                type="text"
+                    <i data-lucide="sparkles" class="w-5 h-5 inline-block -mt-1 mr-1"></i> Regenerate Chapter
 
-                class="chapter-title w-full mt-2 text-3xl font-bold bg-transparent outline-none"
+                </button>
 
-                data-chapter="{{ chapter.id }}"
+            </div>
 
-                value="{{ chapter.title }}">
+            <div class="mb-6">
+                <label class="font-medium">Chapter Purpose</label>
+                <input type="text" class="chapter-purpose mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-4 shadow-inner outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-950/50" value="{{ chapter.purpose }}">
+            </div>
+
+            <!-- ====================================== -->
+            <!-- Chapter Image -->
+            <!-- ====================================== -->
+
+            {% if chapter.image.path %}
+
+            <div class="mb-8">
+
+                <img class="chapter-image block mx-auto max-h-[50vh] max-w-full rounded-xl border object-contain sm:max-h-[360px]"
+                    src="{{ chapter.image.path }}"
+                    data-storage-path="{{ chapter.image.storage_path }}" data-prompt="{{ chapter.image.prompt }}"
+                    data-provider="{{ chapter.image.provider }}"
+                    alt="{{ chapter.image.alt_text }}">
+
+                <div class="mt-4">
+
+                    <button type="button"
+                        class="regenerate-image rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 px-6 py-2.5 font-medium text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:from-emerald-600 hover:to-teal-700 hover:shadow-teal-500/25"
+                        data-chapter="{{ chapter.id }}">
+
+                        <i data-lucide="image" class="w-5 h-5 inline-block -mt-1 mr-1"></i> Regenerate Image
+
+                    </button>
+
+                </div>
+                <label class="mt-4 block text-sm font-medium">Image description</label>
+                <input type="text" class="chapter-image-alt mt-1 w-full rounded-xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50" value="{{ chapter.image.alt_text }}">
+
+            </div>
+
+            {% else %}
+
+            <div class="mb-8 rounded-xl border border-dashed border-slate-300 p-6 text-sm text-slate-500 dark:border-slate-700">
+                No chapter image.
+            </div>
+
+            {% endif %}
+
+            <!-- ====================================== -->
+            <!-- Paragraphs -->
+            <!-- ====================================== -->
+
+            {% for paragraph in chapter.paragraphs %}
+
+            <div class="paragraph-block border border-slate-200/50 dark:border-slate-700/50 bg-slate-50/40 dark:bg-slate-800/40 rounded-2xl p-4 sm:p-6 mb-8 hover:shadow-md transition-shadow">
+
+                <div class="flex flex-col gap-3 mb-3 sm:flex-row sm:items-center sm:justify-between">
+
+                    <h4 class="font-semibold">
+
+                        Paragraph {{ forloop.counter }}
+
+                    </h4>
+
+                    <button type="button"
+                        class="regenerate-paragraph bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 text-white px-5 py-2 rounded-xl shadow-md hover:shadow-indigo-500/25 hover:-translate-y-0.5 transition-all duration-300 font-medium text-sm"
+                        data-chapter="{{ chapter.id }}" data-index="{{ forloop.counter0 }}">
+
+                        <i data-lucide="sparkles" class="w-5 h-5 inline-block -mt-1 mr-1"></i> Regenerate
+
+                    </button>
+
+                </div>
+
+                <textarea rows="7" class="chapter-paragraph w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-5 bg-white/50 dark:bg-slate-950/50 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-inner outline-none leading-relaxed"
+                    data-chapter="{{ chapter.id }}" data-index="{{ forloop.counter0 }}">{{ paragraph }}</textarea>
+                <button type="button" class="remove-paragraph mt-2 rounded-lg px-3 py-2 text-sm text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-950/40">Remove paragraph</button>
+
+            </div>
+
+            {% empty %}
+
+            <div class="paragraph-block mb-8">
+                <label class="font-semibold">Paragraph</label>
+                <textarea rows="7" class="chapter-paragraph mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-5 leading-relaxed dark:border-slate-700 dark:bg-slate-950/50"></textarea>
+                <button type="button" class="remove-paragraph mt-2 rounded-lg px-3 py-2 text-sm text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-950/40">Remove paragraph</button>
+            </div>
+
+            {% endfor %}
+
+            <button type="button" class="add-chapter-paragraph rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40">Add paragraph</button>
+
+            <!-- ====================================== -->
+            <!-- Bullet Points -->
+            <!-- ====================================== -->
+
+            <div class="mt-8">
+
+                <label class="font-semibold">
+
+                    Bullet Points
+
+                </label>
+
+                <textarea rows="6" class="chapter-bullets mt-3 w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-5 bg-white/50 dark:bg-slate-950/50 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-inner outline-none leading-relaxed"
+                    data-chapter="{{ chapter.id }}">{% for point in chapter.bullet_points %}{{ point }}
+{% endfor %}</textarea>
+
+            </div>
+
+            <section class="mt-8 rounded-2xl border border-slate-200 p-5 dark:border-slate-700">
+                <h3 class="text-lg font-semibold">Additional Chapter Content</h3>
+                <div class="mt-5 grid gap-6 md:grid-cols-2">
+                    <div>
+                        <div class="flex items-center justify-between gap-3"><h4 class="font-medium">Numbered Steps</h4><button type="button" class="add-entry-button rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40" data-add-entry="numbered_steps">Add step</button></div>
+                        <div class="mt-3 space-y-3" data-entry-list="numbered_steps"></div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between gap-3"><h4 class="font-medium">Examples</h4><button type="button" class="add-entry-button rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40" data-add-entry="examples">Add example</button></div>
+                        <div class="mt-3 space-y-3" data-entry-list="examples"></div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between gap-3"><h4 class="font-medium">Quotes</h4><button type="button" class="add-entry-button rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40" data-add-entry="quotes">Add quote</button></div>
+                        <div class="mt-3 space-y-3" data-entry-list="quotes"></div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between gap-3"><h4 class="font-medium">Code Examples</h4><button type="button" class="add-entry-button rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40" data-add-entry="code_examples">Add code example</button></div>
+                        <div class="mt-3 space-y-3" data-entry-list="code_examples"></div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <div class="flex items-center justify-between gap-3"><h4 class="font-medium">Tables</h4><button type="button" class="add-entry-button rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40" data-add-entry="tables">Add table</button></div>
+                        <p class="mt-1 text-xs text-slate-500">Enter one column heading per line. In each row, separate cells with a vertical bar (|).</p>
+                        <div class="mt-3 space-y-3" data-entry-list="tables"></div>
+                    </div>
+                    <div>
+                        <label class="font-medium">Tips</label>
+                        <p class="mt-1 text-xs text-slate-500">One tip per line.</p>
+                        <textarea rows="5" class="chapter-list mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-4 dark:border-slate-700 dark:bg-slate-950/50" data-field="tips"></textarea>
+                    </div>
+                    <div>
+                        <label class="font-medium">Warnings</label>
+                        <p class="mt-1 text-xs text-slate-500">One warning per line.</p>
+                        <textarea rows="5" class="chapter-list mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-4 dark:border-slate-700 dark:bg-slate-950/50" data-field="warnings"></textarea>
+                    </div>
+                    <div>
+                        <label class="font-medium">Notes</label>
+                        <p class="mt-1 text-xs text-slate-500">One note per line.</p>
+                        <textarea rows="5" class="chapter-list mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-4 dark:border-slate-700 dark:bg-slate-950/50" data-field="notes"></textarea>
+                    </div>
+                </div>
+            </section>
 
         </div>
 
-        <button
+        {% endfor %}
 
-            type="button"
+    </div>
 
-            class="regenerate-chapter bg-purple-600 hover:bg-purple-700 text-white px-5 py-2 rounded-xl"
+    <section id="conclusionEditor" class="mt-8 rounded-3xl border border-slate-200/50 bg-white/80 p-5 shadow dark:border-slate-700/50 dark:bg-slate-900/80 sm:p-8">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <h2 class="text-2xl font-semibold">Conclusion</h2>
+            <button type="button" class="add-entry-button rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40" data-add-entry="conclusion_paragraphs">Add paragraph</button>
+        </div>
+        <div class="mt-4 space-y-3" data-entry-list="conclusion_paragraphs"></div>
+        <label for="conclusionAltText" class="mt-5 block text-sm font-medium">Conclusion image description</label>
+        <textarea id="conclusionAltText" rows="2" class="mt-1 w-full rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50"></textarea>
+        <div class="mt-4">
+            {% if blog.conclusion.image.path %}
+            <img id="conclusionImagePreview" src="{{ blog.conclusion.image.path }}" alt="{{ blog.conclusion.image.alt_text }}" class="max-h-64 max-w-full rounded-xl border object-contain">
+            {% else %}
+            <img id="conclusionImagePreview" alt="" class="hidden max-h-64 max-w-full rounded-xl border object-contain">
+            <p id="conclusionImagePlaceholder" class="rounded-xl border border-dashed border-slate-300 p-6 text-sm text-slate-500 dark:border-slate-700">No conclusion image.</p>
+            {% endif %}
+        </div>
+    </section>
 
-            data-chapter="{{ chapter.id }}">
+    <!-- ====================================== -->
+    <!-- Bottom Actions -->
+    <!-- ====================================== -->
 
-            ✨ Regenerate Chapter
+    <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-end">
+
+        <button id="regenerateBlog" type="button"
+            class="bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-700 hover:to-purple-700 text-white px-8 py-3 rounded-2xl shadow-lg hover:shadow-purple-500/25 hover:-translate-y-1 transition-all duration-300 font-semibold flex items-center gap-2">
+
+            <i data-lucide="sparkles" class="w-5 h-5 inline-block -mt-1 mr-1"></i> Regenerate Entire Blog
+
+        </button>
+
+        <button id="saveBottom" type="button" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-3 rounded-2xl shadow-lg hover:shadow-indigo-500/25 hover:-translate-y-1 transition-all duration-300 font-semibold">
+
+            <i data-lucide="save" class="w-5 h-5 inline-block -mt-1 mr-1"></i> Save Changes
 
         </button>
 
     </div>
 
-    <!-- ====================================== -->
-    <!-- Chapter Image -->
-    <!-- ====================================== -->
+    <!-- Toast -->
 
-    {% if chapter.image.path %}
-
-    <div class="mb-8">
-
-        <img
-class="chapter-image"
-    src="{{ chapter.image.path }}"
-    data-storage-path="{{ chapter.image.storage_path }}"
-    data-prompt="{{ chapter.image.prompt }}"
-    alt="{{ chapter.image.alt_text }}"
-
-            class="rounded-xl border w-full">
-
-        <div class="mt-4">
-
-            <button
-
-                type="button"
-
-                class="regenerate-image bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-xl"
-
-                data-chapter="{{ chapter.id }}">
-
-                🖼 Regenerate Image
-
-            </button>
-
-        </div>
+    <div id="toast" class="hidden fixed left-4 right-4 top-4 z-50 max-w-lg rounded-xl bg-slate-900 px-5 py-3 text-white shadow-xl sm:left-auto sm:right-6 sm:top-6">
 
     </div>
+    <div id="paragraphModal" class="fixed inset-0 hidden items-center justify-center bg-black/50 z-50 p-3 sm:p-6 flex">
 
-    {% endif %}
+        <div class="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[2rem] border border-white/20 bg-white/95 p-5 shadow-2xl backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/95 sm:p-8">
 
-    <!-- ====================================== -->
-    <!-- Paragraphs -->
-    <!-- ====================================== -->
+            <h2 class="text-2xl font-bold mb-6">
+                Regenerated Paragraph
+            </h2>
 
-    {% for paragraph in chapter.paragraphs %}
+            <textarea id="newParagraph" rows="12" class="w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-5 bg-white/50 dark:bg-slate-950/50 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-inner outline-none leading-relaxed"></textarea>
 
-    <div
+            <div class="flex flex-col-reverse gap-3 mt-6 sm:flex-row sm:justify-end">
 
-        class="paragraph-block border rounded-xl p-5 mb-6">
-
-        <div class="flex items-center justify-between mb-3">
-
-            <h4 class="font-semibold">
-
-                Paragraph {{ forloop.counter }}
-
-            </h4>
-
-            <button
-
-                type="button"
-
-                class="regenerate-paragraph bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg"
-
-                data-chapter="{{ chapter.id }}"
-
-                data-index="{{ forloop.counter0 }}">
-
-                ✨ Regenerate
-
-            </button>
-
-        </div>
-
-        <textarea
-
-            rows="7"
-
-            class="chapter-paragraph w-full border rounded-xl p-4"
-
-            data-chapter="{{ chapter.id }}"
-
-            data-index="{{ forloop.counter0 }}">{{ paragraph }}</textarea>
-
-    </div>
-
-    {% endfor %}
-
-    <!-- ====================================== -->
-    <!-- Bullet Points -->
-    <!-- ====================================== -->
-
-    {% if chapter.bullet_points %}
-
-    <div class="mt-8">
-
-        <label class="font-semibold">
-
-            Bullet Points
-
-        </label>
-
-        <textarea
-
-            rows="6"
-
-            class="chapter-bullets mt-3 w-full border rounded-xl p-4"
-
-            data-chapter="{{ chapter.id }}">{% for point in chapter.bullet_points %}{{ point }}
-{% endfor %}</textarea>
-
-    </div>
-
-    {% endif %}
-
-</div>
-
-{% endfor %}
-
-</div>
-
-<!-- ====================================== -->
-<!-- Bottom Actions -->
-<!-- ====================================== -->
-
-<div class="mt-10 flex flex-wrap gap-4 justify-end">
-
-    <button
-
-        id="regenerateBlog"
-
-        type="button"
-
-        class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-xl">
-
-        ✨ Regenerate Entire Blog
-
-    </button>
-
-    <button
-
-        id="saveBottom"
-
-        type="button"
-
-        class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl">
-
-        💾 Save Changes
-
-    </button>
-
-</div>
-
-<!-- Toast -->
-
-<div
-
-    id="toast"
-
-    class="hidden fixed top-6 right-6 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl z-50">
-
-</div>
-<div id="paragraphModal"
-     class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
-
-    <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-3xl p-6">
-
-        <h2 class="text-2xl font-bold mb-6">
-            Regenerated Paragraph
-        </h2>
-
-        <textarea
-            id="newParagraph"
-            rows="12"
-            class="w-full border rounded-xl p-4"></textarea>
-
-        <div class="flex justify-end gap-3 mt-6">
-
-            <button
-                id="cancelParagraph"
-                class="px-5 py-2 rounded-xl border">
-
-                Reject
-
-            </button>
-
-            <button
-                id="acceptParagraph"
-                class="bg-blue-600 text-white px-5 py-2 rounded-xl">
-
-                Accept
-
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-<div
-    id="imageModal"
-    class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/60">
-
-    <div class="min-h-screen flex items-center justify-center p-6">
-
-        <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl w-full max-w-5xl">
-
-            <div class="p-6 border-b">
-
-                <h2 class="text-2xl font-bold">
-                    Preview New Image
-                </h2>
-
-            </div>
-
-            <div class="p-6">
-
-                <div
-                    id="imageLoading"
-                    class="flex flex-col items-center justify-center py-24">
-
-                    <div
-                        class="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin">
-                    </div>
-
-                    <p class="mt-4 text-slate-600 dark:text-slate-300">
-
-                        Generating image...
-
-                    </p>
-
-                </div>
-
-                <img
-                    id="previewImage"
-                    class="hidden w-full max-h-[70vh] object-contain rounded-xl border">
-
-            </div>
-
-            <div class="flex justify-end gap-3 p-6 border-t">
-
-                <button
-                    id="rejectImage"
-                    class="px-5 py-2 rounded-xl border">
+                <button id="cancelParagraph" class="px-6 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors font-medium">
 
                     Reject
 
                 </button>
 
-                <button
-                    id="acceptImage"
-                    class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-xl">
+                <button id="acceptParagraph" class="bg-blue-600 text-white px-5 py-2 rounded-xl">
 
                     Accept
 
@@ -572,161 +564,443 @@ class="chapter-image"
         </div>
 
     </div>
+    <div id="imageModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/60">
 
-</div>
-<div id="chapterModal"
-class="fixed inset-0 hidden items-center justify-center bg-black/60 z-50">
+        <div class="min-h-screen flex items-center justify-center p-3 sm:p-6">
 
-<div class="bg-white dark:bg-slate-900 rounded-2xl p-6 max-w-5xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-[2rem] border border-white/20 bg-white/95 shadow-2xl backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/95">
 
-<h2 class="text-2xl font-bold mb-4">
-Preview Chapter
-</h2>
+                <div class="p-6 border-b">
 
-<input
-id="newChapterTitle"
-class="w-full border rounded-lg p-3 mb-4">
+                    <h2 class="text-2xl font-bold">
+                        Preview New Image
+                    </h2>
 
-<textarea
-id="newChapterParagraphs"
-class="w-full h-72 border rounded-lg p-3 mb-4"></textarea>
+                </div>
 
-<textarea
-id="newChapterBullets"
-class="w-full h-40 border rounded-lg p-3"></textarea>
+                <div class="p-6">
 
-<div class="flex justify-end gap-3 mt-6">
+                    <div id="imageLoading" class="flex flex-col items-center justify-center py-24">
 
-<button
-id="cancelChapter"
-class="px-5 py-2 border rounded-xl">
+                        <div class="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin">
+                        </div>
 
-Reject
+                        <p class="mt-4 text-slate-600 dark:text-slate-300">
 
-</button>
+                            Generating image...
 
-<button
-id="acceptChapter"
-class="px-5 py-2 rounded-xl bg-blue-600 text-white">
+                        </p>
 
-Accept
+                    </div>
 
-</button>
+                    <img id="previewImage"
+                        class="hidden block mx-auto max-h-[60vh] max-w-full object-contain rounded-xl border">
 
-</div>
+                </div>
 
-</div>
+                <div class="flex flex-col-reverse gap-3 p-4 border-t sm:flex-row sm:justify-end sm:p-6">
 
-</div>
-<!-- ==========================================
-     Regenerate Blog Modal
-========================================== -->
+                    <button id="rejectImage" class="px-6 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors font-medium">
 
-<div
-    id="regenerateBlogModal"
-    class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center">
+                        Reject
 
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6">
+                    </button>
 
-        <div class="flex items-center gap-3 mb-4">
+                    <button id="acceptImage" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-xl">
 
-            <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center text-2xl">
-                ✨
-            </div>
+                        Accept
 
-            <div>
+                    </button>
 
-                <h2 class="text-xl font-bold">
-                    Regenerate Entire Blog
-                </h2>
-
-                <p class="text-slate-500 text-sm">
-                    Replace the current blog with a newly generated version.
-                </p>
+                </div>
 
             </div>
-
-        </div>
-
-        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
-
-            <p class="text-sm text-amber-800">
-
-                <strong>Warning:</strong>
-
-                This will regenerate:
-
-            </p>
-
-            <ul class="mt-2 text-sm text-amber-800 list-disc list-inside">
-
-                <li>Hero section</li>
-
-                <li>All chapters</li>
-
-                <li>All images</li>
-
-                <li>Key takeaways</li>
-
-                <li>FAQ</li>
-
-                <li>Resources</li>
-
-                <li>Call to Action</li>
-
-                <li>Conclusion</li>
-
-            </ul>
-
-            <p class="mt-3 text-sm font-medium text-red-600">
-
-                This action cannot be undone.
-
-            </p>
-
-        </div>
-
-        <div class="flex justify-end gap-3">
-
-            <button
-                id="cancelRegenerateBlog"
-                class="px-5 py-2 rounded-xl border">
-
-                Cancel
-
-            </button>
-
-            <button
-                id="confirmRegenerateBlog"
-                class="bg-purple-600 hover:bg-purple-700 text-white px-5 py-2 rounded-xl">
-
-                ✨ Regenerate
-
-            </button>
 
         </div>
 
     </div>
+    <div id="chapterModal" class="fixed inset-0 hidden items-center justify-center bg-black/60 z-50 p-3 sm:p-6 flex">
 
-</div>
-<script>
-let currentLoadingButton = null;
-let currentImage = null;
-let generatedImage = null;
-let currentTextarea = null;
-const BLOG_ID = "{{ blog.id }}";
-function setLoading(button, text){
+        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-[2rem] p-5 sm:p-8 max-w-5xl border border-white/20 dark:border-white/10 shadow-2xl w-full max-h-[90vh] overflow-y-auto">
 
-    button.disabled = true;
+            <h2 class="text-2xl font-bold mb-4">
+                Preview Chapter
+            </h2>
 
-    button.dataset.original = button.innerHTML;
+            <input id="newChapterTitle"
+                class="w-full border border-slate-200 dark:border-slate-700 rounded-lg p-3 mb-4 bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
 
-    button.classList.add(
-        "opacity-60",
-        "cursor-not-allowed"
-    );
+            <textarea id="newChapterParagraphs"
+                class="w-full h-72 border border-slate-200 dark:border-slate-700 rounded-lg p-3 mb-4 bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100"></textarea>
 
-    button.innerHTML = `
+            <textarea id="newChapterBullets"
+                class="w-full h-40 border border-slate-200 dark:border-slate-700 rounded-lg p-3 bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100"></textarea>
+
+            <div class="flex flex-col-reverse gap-3 mt-6 sm:flex-row sm:justify-end">
+
+                <button id="cancelChapter" class="px-6 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors font-medium">
+
+                    Reject
+
+                </button>
+
+                <button id="acceptChapter" class="px-5 py-2 rounded-xl bg-blue-600 text-white">
+
+                    Accept
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- ==========================================
+     Regenerate Blog Modal
+========================================== -->
+
+    <div id="regenerateBlogModal" class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center p-3 sm:p-6">
+
+        <div class="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5 text-slate-900 shadow-xl dark:border dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:p-6">
+
+            <div class="flex items-center gap-3 mb-4">
+
+                <div class="w-12 h-12 rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300 flex items-center justify-center text-2xl">
+                    <i data-lucide="sparkles" class="w-5 h-5 inline-block -mt-1 mr-1"></i> 
+                </div>
+
+                <div>
+
+                    <h2 class="text-xl font-bold">
+                        Regenerate Entire Blog
+                    </h2>
+
+                    <p class="text-slate-500 dark:text-slate-300 text-sm">
+                        Replace the current blog with a newly generated version.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="bg-amber-50 border border-amber-200 dark:bg-amber-950/40 dark:border-amber-800 rounded-xl p-4 mb-6">
+
+                <p class="text-sm text-amber-800 dark:text-amber-200">
+
+                    <strong>Warning:</strong>
+
+                    This will regenerate:
+
+                </p>
+
+                <ul class="mt-2 text-sm text-amber-800 dark:text-amber-200 list-disc list-inside">
+
+                    <li>Hero section</li>
+
+                    <li>All chapters</li>
+
+                    <li>All images</li>
+
+                    <li>Key takeaways</li>
+
+                    <li>FAQ</li>
+
+                    <li>Resources</li>
+
+                    <li>Call to Action</li>
+
+                    <li>Conclusion</li>
+
+                </ul>
+
+                <p class="mt-3 text-sm font-medium text-red-600 dark:text-red-300">
+
+                    This action cannot be undone.
+
+                </p>
+
+            </div>
+
+            <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+
+                <button id="cancelRegenerateBlog" class="px-6 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors font-medium">
+
+                    Cancel
+
+                </button>
+
+                <button id="confirmRegenerateBlog"
+                    class="bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-700 hover:to-purple-700 text-white px-6 py-2.5 rounded-2xl shadow-lg hover:shadow-purple-500/25 hover:-translate-y-0.5 transition-all duration-300 font-medium">
+
+                    <i data-lucide="sparkles" class="w-5 h-5 inline-block -mt-1 mr-1"></i> Regenerate
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+    {{ edit_data|json_script:"blogEditData" }}
+    <script>
+        let currentLoadingButton = null;
+        let currentImage = null;
+        let generatedImage = null;
+        let currentTextarea = null;
+        const BLOG_ID = "{{ blog.id }}";
+        const INITIAL_BLOG_DATA = JSON.parse(
+            document.getElementById("blogEditData").textContent
+        );
+
+        const initialHero = INITIAL_BLOG_DATA.hero || {};
+        const initialHeroImage = initialHero.image || {};
+        document.getElementById("heroSubtitle").value = initialHero.subtitle || "";
+        document.getElementById("heroSummary").value = initialHero.summary || "";
+        document.getElementById("heroAltText").value = initialHeroImage.alt_text || "";
+        document.getElementById("keywords").value = (INITIAL_BLOG_DATA.keywords || []).join("\n");
+        document.getElementById("tags").value = (INITIAL_BLOG_DATA.tags || []).join("\n");
+
+        const entryDefinitions = {
+            key_takeaways: {
+                fields: [
+                    { name: "title", label: "Title" },
+                    { name: "description", label: "Description", multiline: true, rows: 3 },
+                ],
+            },
+            faq: {
+                fields: [
+                    { name: "question", label: "Question" },
+                    { name: "answer", label: "Answer", multiline: true, rows: 3 },
+                ],
+            },
+            resources: {
+                fields: [
+                    { name: "title", label: "Resource name" },
+                    { name: "description", label: "Description", multiline: true, rows: 3 },
+                    { name: "url", label: "Resource link" },
+                ],
+            },
+            numbered_steps: {
+                fields: [
+                    { name: "title", label: "Step title" },
+                    { name: "description", label: "Step description", multiline: true, rows: 3 },
+                ],
+            },
+            examples: {
+                fields: [
+                    { name: "title", label: "Example title" },
+                    { name: "description", label: "Example description", multiline: true, rows: 3 },
+                ],
+            },
+            quotes: {
+                fields: [
+                    { name: "text", label: "Quote", multiline: true, rows: 3 },
+                    { name: "author", label: "Author" },
+                ],
+            },
+            code_examples: {
+                fields: [
+                    { name: "title", label: "Example title" },
+                    { name: "language", label: "Programming language" },
+                    { name: "code", label: "Code", multiline: true, rows: 8 },
+                    { name: "explanation", label: "Explanation", multiline: true, rows: 3 },
+                ],
+            },
+            conclusion_paragraphs: {
+                fields: [
+                    { name: "text", label: "Conclusion paragraph", multiline: true, rows: 4 },
+                ],
+            },
+        };
+
+        let nextEntryId = 0;
+        const entryInputClasses = "mt-1 w-full rounded-xl border border-slate-200 bg-white/70 p-3 dark:border-slate-700 dark:bg-slate-950/70";
+
+        function createEntryField(field, value) {
+            const wrapper = document.createElement("div");
+            const label = document.createElement("label");
+            const id = `entry-field-${nextEntryId++}`;
+            const control = document.createElement(field.multiline ? "textarea" : "input");
+            label.htmlFor = id;
+            label.textContent = field.label;
+            control.id = id;
+            control.className = entryInputClasses;
+            control.dataset.entryField = field.name;
+            control.value = value || "";
+            if (field.multiline) {
+                control.rows = field.rows || 3;
+            } else {
+                control.type = field.name === "url" ? "url" : "text";
+            }
+            wrapper.append(label, control);
+            return wrapper;
+        }
+
+        function createEntry(container, name, value) {
+            const entry = document.createElement("div");
+            entry.className = "repeatable-entry rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900";
+            entry.dataset.entryName = name;
+
+            if (name === "tables") {
+                entry.append(createEntryField({ name: "title", label: "Table title" }, value.title));
+                entry.append(createEntryField({
+                    name: "headers_text",
+                    label: "Column headings (one per line)",
+                    multiline: true,
+                    rows: 3,
+                }, (value.headers || []).join("\n")));
+                entry.append(createEntryField({
+                    name: "rows_text",
+                    label: "Rows (separate cells with |)",
+                    multiline: true,
+                    rows: 5,
+                }, (value.rows || []).map(row => row.join(" | ")).join("\n")));
+            } else {
+                entryDefinitions[name].fields.forEach(field => {
+                    entry.append(createEntryField(field, value[field.name]));
+                });
+            }
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "remove-entry-button mt-3 rounded-lg px-3 py-2 text-sm text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-950/40";
+            remove.textContent = "Remove";
+            remove.addEventListener("click", () => entry.remove());
+            entry.append(remove);
+            container.append(entry);
+        }
+
+        function populateEntryList(container, name, values) {
+            (Array.isArray(values) ? values : []).forEach(value => {
+                createEntry(container, name, value || {});
+            });
+        }
+
+        document.querySelectorAll("[data-add-entry]").forEach(button => {
+            button.addEventListener("click", () => {
+                const scope = button.closest(".chapter-card") || document;
+                const container = scope.querySelector(
+                    `[data-entry-list="${button.dataset.addEntry}"]`
+                );
+                createEntry(container, button.dataset.addEntry, {});
+            });
+        });
+
+        populateEntryList(
+            document.querySelector('[data-entry-list="key_takeaways"]'),
+            "key_takeaways",
+            INITIAL_BLOG_DATA.key_takeaways
+        );
+        populateEntryList(
+            document.querySelector('[data-entry-list="faq"]'),
+            "faq",
+            INITIAL_BLOG_DATA.faq
+        );
+
+        const initialResources = INITIAL_BLOG_DATA.resources;
+        const resourceCategories = document.getElementById("resourceCategories");
+        const resourceCardsEditor = document.getElementById("resourceCardsEditor");
+        const isResourceCardList = Array.isArray(initialResources);
+        if (isResourceCardList) {
+            resourceCategories.classList.add("hidden");
+            resourceCardsEditor.classList.remove("hidden");
+            populateEntryList(
+                document.querySelector('[data-entry-list="resources"]'),
+                "resources",
+                initialResources
+            );
+        } else {
+            document.querySelectorAll(".resource-category").forEach(field => {
+                const values = initialResources && initialResources[field.dataset.resourceCategory];
+                field.value = Array.isArray(values) ? values.join("\n") : "";
+            });
+        }
+
+        const initialCallToAction = INITIAL_BLOG_DATA.call_to_action || {};
+        document.getElementById("ctaType").value = initialCallToAction.type || "";
+        document.getElementById("ctaTitle").value = initialCallToAction.title || "";
+        document.getElementById("ctaDescription").value = initialCallToAction.description || "";
+        document.getElementById("ctaButtonText").value = initialCallToAction.button_text || "";
+        document.getElementById("ctaButtonLink").value =
+            initialCallToAction.button_url || initialCallToAction.button_link || "";
+
+        const initialConclusion = INITIAL_BLOG_DATA.conclusion || {};
+        populateEntryList(
+            document.querySelector('[data-entry-list="conclusion_paragraphs"]'),
+            "conclusion_paragraphs",
+            (initialConclusion.paragraphs || []).map(text => ({ text }))
+        );
+        document.getElementById("conclusionAltText").value =
+            (initialConclusion.image || {}).alt_text || "";
+
+        const chapterContentFields = [
+            "numbered_steps",
+            "examples",
+            "quotes",
+            "code_examples",
+            "tables",
+        ];
+        const chapterListFields = ["tips", "warnings", "notes"];
+        document.querySelectorAll(".chapter-card").forEach(card => {
+            const chapter = INITIAL_BLOG_DATA.chapters.find(
+                item => String(item.id) === card.dataset.chapter
+            ) || {};
+            chapterContentFields.forEach(field => {
+                populateEntryList(
+                    card.querySelector(`[data-entry-list="${field}"]`),
+                    field,
+                    chapter[field]
+                );
+            });
+            chapterListFields.forEach(field => {
+                card.querySelector(`.chapter-list[data-field="${field}"]`).value =
+                    (chapter[field] || []).join("\n");
+            });
+        });
+
+        function addChapterParagraph(value = "") {
+            const block = document.createElement("div");
+            block.className = "paragraph-block mb-8";
+            const label = document.createElement("label");
+            label.className = "font-semibold";
+            label.textContent = "Paragraph";
+            const textarea = document.createElement("textarea");
+            textarea.rows = 7;
+            textarea.className = "chapter-paragraph mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-5 leading-relaxed dark:border-slate-700 dark:bg-slate-950/50";
+            textarea.value = value;
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "remove-paragraph mt-2 rounded-lg px-3 py-2 text-sm text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-950/40";
+            remove.textContent = "Remove paragraph";
+            remove.addEventListener("click", () => block.remove());
+            block.append(label, textarea, remove);
+            return block;
+        }
+
+        document.querySelectorAll(".chapter-card").forEach(card => {
+            card.querySelectorAll(".remove-paragraph").forEach(button => {
+                button.addEventListener("click", () => {
+                    button.closest(".paragraph-block").remove();
+                });
+            });
+            card.querySelector(".add-chapter-paragraph").addEventListener("click", event => {
+                const button = event.currentTarget;
+                card.insertBefore(addChapterParagraph(), button);
+            });
+        });
+
+        function setLoading(button, text) {
+
+            button.disabled = true;
+
+            button.dataset.original = button.innerHTML;
+
+            button.classList.add(
+                "opacity-60",
+                "cursor-not-allowed"
+            );
+
+            button.innerHTML = `
         <svg class="animate-spin h-4 w-4 inline mr-2"
              viewBox="0 0 24 24"
              fill="none">
@@ -750,600 +1024,1039 @@ function setLoading(button, text){
         ${text}
     `;
 
-}
+        }
 
-function stopLoading(button){
+        function stopLoading(button) {
 
-    if(!button) return;
+            if (!button) return;
 
-    button.disabled = false;
+            button.disabled = false;
 
-    button.classList.remove(
-        "opacity-60",
-        "cursor-not-allowed"
-    );
+            button.classList.remove(
+                "opacity-60",
+                "cursor-not-allowed"
+            );
 
-    button.innerHTML = button.dataset.original;
+            button.innerHTML = button.dataset.original;
 
-}
-/* ==========================================
-   CSRF
-========================================== */
+        }
+        /* ==========================================
+           CSRF
+        ========================================== */
 
-function getCSRFToken() {
+        function getCSRFToken() {
 
-    return document.querySelector(
-        "[name=csrfmiddlewaretoken]"
-    ).value;
-
-}
-
-/* ==========================================
-   Toast
-========================================== */
-
-function showToast(message, success=true){
-
-    const toast = document.getElementById("toast");
-
-    toast.innerHTML = message;
-
-    toast.classList.remove("hidden");
-
-    toast.classList.remove(
-        "bg-red-600",
-        "bg-green-600",
-        "bg-slate-900"
-    );
-
-    toast.classList.add(
-
-        success
-            ? "bg-green-600"
-            : "bg-red-600"
-
-    );
-
-    setTimeout(()=>{
-
-        toast.classList.add("hidden");
-
-    },2500);
-
-}
-
-/* ==========================================
-   Collect Blog
-========================================== */
-
-function collectBlogData(){
-
-    const blog = {
-
-        title:
-            document.getElementById("title").value,
-
-        description:
-            document.getElementById("description").value,
-
-        category:
-            document.getElementById("category").value,
-
-        language:
-            document.getElementById("language").value,
-
-        tone:
-            document.getElementById("tone").value,
-
-        target_audience:
-            document.getElementById("targetAudience").value,
-
-        status:
-            document.getElementById("status").value,
-
-        chapters: []
-
-    };
-
-    // Hero image
-    const heroImg = document.querySelector(".hero-image");
-
-    blog.hero = {
-
-        image: {
-
-            path: heroImg.src,
-
-            storage_path: heroImg.dataset.storagePath,
-
-            prompt: heroImg.dataset.prompt,
-
-            alt_text: heroImg.alt,
-
-            provider: "pollinations",
+            return document.querySelector(
+                "[name=csrfmiddlewaretoken]"
+            ).value;
 
         }
 
-    };
+        /* ==========================================
+           Toast
+        ========================================== */
 
-    document
-    .querySelectorAll(".chapter-card")
-    .forEach(card=>{
+        function showToast(message, success = true) {
 
-        const chapterId = card.dataset.chapter;
+            const toast = document.getElementById("toast");
 
-        const title =
-            card.querySelector(".chapter-title").value;
+            toast.innerHTML = message;
 
-        const paragraphs = [];
+            toast.classList.remove("hidden");
 
-        card.querySelectorAll(".chapter-paragraph")
-        .forEach(p=>{
+            toast.classList.remove(
+                "bg-red-600",
+                "bg-green-600",
+                "bg-slate-900"
+            );
 
-            paragraphs.push(p.value);
+            toast.classList.add(
 
-        });
+                success
+                    ? "bg-green-600"
+                    : "bg-red-600"
 
-        let bullets = [];
+            );
 
-        const bulletArea =
-            card.querySelector(".chapter-bullets");
+            setTimeout(() => {
 
-        if(bulletArea){
+                toast.classList.add("hidden");
 
-            bullets = bulletArea.value
-                .split("\n")
-                .map(x=>x.trim())
+            }, 2500);
+
+        }
+
+        /* ==========================================
+           Collect Blog
+        ========================================== */
+
+        function readLines(value) {
+            return value.split("\n").map(item => item.trim()).filter(Boolean);
+        }
+
+        function collectEntries(container) {
+            return Array.from(container.querySelectorAll(".repeatable-entry"))
+                .map(entry => Object.fromEntries(
+                    Array.from(entry.querySelectorAll("[data-entry-field]"))
+                        .map(field => [field.dataset.entryField, field.value.trim()])
+                ))
+                .filter(entry => Object.values(entry).some(Boolean));
+        }
+
+        function collectTables(container) {
+            return Array.from(container.querySelectorAll(".repeatable-entry"))
+                .map((entry, index) => {
+                    const title = entry.querySelector('[data-entry-field="title"]').value.trim();
+                    const headers = readLines(entry.querySelector('[data-entry-field="headers_text"]').value);
+                    const rowLines = readLines(entry.querySelector('[data-entry-field="rows_text"]').value);
+                    const rows = rowLines.map(row => row.split("|").map(cell => cell.trim()));
+                    if ((headers.length || rows.length) && !headers.length) {
+                        throw new Error(`Table ${index + 1} needs at least one column heading.`);
+                    }
+                    if (rows.some(row => row.length !== headers.length)) {
+                        throw new Error(`Every row in table ${index + 1} must have ${headers.length} cells separated by |.`);
+                    }
+                    if (!title && !headers.length && !rows.length) {
+                        return null;
+                    }
+                    return { title, headers, rows };
+                })
                 .filter(Boolean);
-
         }
 
-        const img = card.querySelector(".chapter-image");
-
-        blog.chapters.push({
-
-            id: chapterId,
-
-            title,
-
-            paragraphs,
-
-            bullet_points: bullets,
-
-            image: {
-
-                path: img.src,
-
-                storage_path: img.dataset.storagePath,
-
-                prompt: img.dataset.prompt,
-
-                alt_text: img.alt,
-
-                provider: "pollinations",
-
+        function collectResources() {
+            if (isResourceCardList) {
+                return collectEntries(
+                    document.querySelector('[data-entry-list="resources"]')
+                );
             }
 
-        });
+            const resources = JSON.parse(JSON.stringify(initialResources || {}));
+            const categories = ["official_docs", "recommended_tools", "further_reading"];
+            categories.forEach(category => {
+                const field = document.querySelector(`[data-resource-category="${category}"]`);
+                resources[category] = readLines(field.value);
+            });
+            const hasCategoryContent = categories.some(category => resources[category].length);
+            const hasOtherContent = Object.keys(resources).some(
+                key => !categories.includes(key) && resources[key]
+            );
+            return hasCategoryContent || hasOtherContent ? resources : null;
+        }
 
-    });
+        function collectCallToAction() {
+            const initial = JSON.parse(JSON.stringify(initialCallToAction));
+            const title = document.getElementById("ctaTitle").value.trim();
+            const description = document.getElementById("ctaDescription").value.trim();
+            const buttonText = document.getElementById("ctaButtonText").value.trim();
+            const buttonLink = document.getElementById("ctaButtonLink").value.trim();
+            const type = document.getElementById("ctaType").value.trim();
+            if (!title && !description && !buttonText && !buttonLink && !type) {
+                return null;
+            }
+            initial.type = type || initial.type || "custom";
+            initial.title = title;
+            initial.description = description;
+            initial.button_text = buttonText;
+            initial.button_url = buttonLink;
+            if ("button_link" in initial) {
+                initial.button_link = buttonLink;
+            }
+            return initial;
+        }
 
-    return blog;
+        function collectBlogData() {
 
-}
+            const blog = {
 
-/* ==========================================
-   Save
-========================================== */
+                title:
+                    document.getElementById("title").value,
 
-async function saveBlog(){
+                description:
+                    document.getElementById("description").value,
 
-    try{
+                category:
+                    document.getElementById("category").value,
 
-        const response = await fetch(
+                language:
+                    document.getElementById("language").value,
 
-            `/blogs/${BLOG_ID}/update/`,
+                tone:
+                    document.getElementById("tone").value,
 
-            {
+                target_audience:
+                    document.getElementById("targetAudience").value,
 
-                method:"POST",
+                topic:
+                    document.getElementById("topic").value,
 
-                headers:{
+                blog_type:
+                    document.getElementById("blogType").value,
 
-                    "Content-Type":"application/json",
+                length:
+                    document.getElementById("blogLength").value,
 
-                    "X-CSRFToken":getCSRFToken(),
+                status:
+                    document.getElementById("status").value,
 
-                },
+                keywords:
+                    readLines(document.getElementById("keywords").value),
 
-                credentials:"same-origin",
+                tags:
+                    readLines(document.getElementById("tags").value),
 
-                body:JSON.stringify(
-
-                    collectBlogData()
-
+                key_takeaways: collectEntries(
+                    document.querySelector('[data-entry-list="key_takeaways"]')
                 ),
 
-            }
+                faq: collectEntries(
+                    document.querySelector('[data-entry-list="faq"]')
+                ),
 
-        );
+                resources: collectResources(),
 
-        const result =
+                call_to_action: collectCallToAction(),
 
-            await response.json();
-
-        if(!response.ok){
-
-            throw new Error(
-
-                result.message ||
-
-                "Save failed."
-
-            );
-
-        }
-
-        showToast(
-
-            "Blog saved successfully."
-
-        );
-
-    }
-
-    catch(error){
-
-        console.error(error);
-
-        showToast(
-
-            error.message,
-
-            false
-
-        );
-
-    }
-
-}
-
-/* ==========================================
-   Save Buttons
-========================================== */
-
-document
-
-.getElementById("saveButton")
-
-.addEventListener(
-
-    "click",
-
-    saveBlog
-
-);
-
-document
-
-.getElementById("saveBottom")
-
-.addEventListener(
-
-    "click",
-
-    saveBlog
-
-);
-
-/* ==========================================
-   Hero Image
-========================================== */
-document
-.querySelector(".regenerate-hero")
-.addEventListener("click", function () {
-
-    const button = this;
-
-    setLoading(button, "Generating...");
-    currentLoadingButton = button;
-
-    const heroImage = document.querySelector(".hero-image");
-    currentImage = heroImage;
-
-    const paragraphs = [];
-
-    document
-        .querySelectorAll(".chapter-paragraph")
-        .forEach(p => paragraphs.push(p.value));
-
-    const preview =
-        document.getElementById("previewImage");
-
-    preview.classList.add("hidden");
-
-    document
-        .getElementById("imageLoading")
-        .classList.remove("hidden");
-
-    // Open the modal immediately so the spinner is visible
-    document
-        .getElementById("imageModal")
-        .classList.remove("hidden");
-
-    fetch("/blogs/regenerate/image/", {
-
-        method: "POST",
-
-        headers: {
-
-            "Content-Type": "application/json",
-
-            "X-CSRFToken": getCSRFToken(),
-
-        },
-
-        body: JSON.stringify({
-
-            paragraphs,
-
-            generation_uuid: "{{ blog.generation_uuid }}",
-
-            image_name: "hero",
-
-        })
-
-    })
-
-    .then(r => r.json())
-
-    .then(data => {
-
-        generatedImage = data.image;
-
-        preview.onload = function () {
-
-            document
-                .getElementById("imageLoading")
-                .classList.add("hidden");
-
-            preview.classList.remove("hidden");
-
-        };
-
-        preview.src = data.image.path;
-
-    })
-
-    .catch(err => {
-
-        console.error(err);
-
-        document
-            .getElementById("imageModal")
-            .classList.add("hidden");
-
-        stopLoading(currentLoadingButton);
-
-        currentLoadingButton = null;
-
-        showToast(
-            "Failed to regenerate hero image.",
-            false
-        );
-
-    });
-
-});
-/* ==========================================
-   Entire Blog
-========================================== */
-
-/* ==========================================
-   Entire Blog
-========================================== */
-
-const regenerateModal =
-    document.getElementById(
-        "regenerateBlogModal"
-    );
-
-document
-.getElementById("regenerateBlog")
-.addEventListener("click", () => {
-
-    regenerateModal.classList.remove("hidden");
-
-});
-
-document
-.getElementById("cancelRegenerateBlog")
-.addEventListener("click", () => {
-
-    regenerateModal.classList.add("hidden");
-
-});
-
-document
-.getElementById("confirmRegenerateBlog")
-.addEventListener("click", async () => {
-
-    regenerateModal.classList.add("hidden");
-
-    const button =
-        document.getElementById("regenerateBlog");
-
-    setLoading(
-        button,
-        "Regenerating..."
-    );
-
-    try {
-
-        const response = await fetch(
-
-            "/blogs/regenerate/blog/",
-
-            {
-
-                method: "POST",
-
-                headers: {
-
-                    "Content-Type": "application/json",
-
-                    "X-CSRFToken": getCSRFToken(),
-
-                },
-
-                body: JSON.stringify({
-
-                    blog_id: BLOG_ID,
-
-                }),
-
-            }
-
-        );
-
-        const data =
-            await response.json();
-
-        if (!response.ok || !data.success) {
-
-            throw new Error(
-
-                data.message ||
-
-                "Regeneration failed."
-
-            );
-
-        }
-
-        showToast(
-            "✅ Entire blog regenerated successfully."
-        );
-
-        setTimeout(() => {
-
-            location.reload();
-
-        }, 1200);
-
-    }
-
-    catch(error){
-
-        console.error(error);
-
-        stopLoading(button);
-
-        showToast(
-
-            error.message,
-
-            false
-
-        );
-
-    }
-
-});
-
-/* ==========================================
-   Chapter Images
-========================================== */
-
-document
-.querySelectorAll(".regenerate-image")
-.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        const card = button.closest(".chapter-card");
-
-        const img = card.querySelector(".chapter-image");
-
-        currentImage = img;
-
-        const paragraphs = [];
-
-        card
-        .querySelectorAll(".chapter-paragraph")
-        .forEach(p => {
-
-            paragraphs.push(p.value);
-
-        });
-
-        setLoading(button, "Generating...");
-        currentLoadingButton = button;
-
-        // Show spinner modal immediately
-        const preview =
-            document.getElementById("previewImage");
-
-        preview.classList.add("hidden");
-
-        document
-            .getElementById("imageLoading")
-            .classList.remove("hidden");
-
-        document
-            .getElementById("imageModal")
-            .classList.remove("hidden");
-
-        fetch("/blogs/regenerate/image/", {
-
-            method: "POST",
-
-            headers: {
-
-                "Content-Type": "application/json",
-
-                "X-CSRFToken": getCSRFToken(),
-
-            },
-
-            body: JSON.stringify({
-
-                paragraphs,
-
-                generation_uuid: "{{ blog.generation_uuid }}",
-
-                image_name: "chapter_" + card.dataset.chapter,
-
-            })
-
-        })
-
-        .then(r => r.json())
-
-        .then(data => {
-
-            generatedImage = data.image;
-
-            preview.onload = function(){
-
-                document
-                    .getElementById("imageLoading")
-                    .classList.add("hidden");
-
-                preview.classList.remove("hidden");
+                chapters: []
 
             };
 
-            preview.src = data.image.path;
+            const hero = JSON.parse(JSON.stringify(INITIAL_BLOG_DATA.hero || {}));
+            hero.title = document.getElementById("title").value;
+            hero.subtitle = document.getElementById("heroSubtitle").value;
+            hero.summary = document.getElementById("heroSummary").value;
+            hero.image = {
+                ...(hero.image || {}),
+                alt_text: document.getElementById("heroAltText").value,
+            };
 
-        })
+            const heroImg = document.querySelector(".hero-image");
 
-        .catch(err => {
-
-            console.error(err);
+            if (heroImg) {
+                hero.image = {
+                    ...hero.image,
+                    path: heroImg.src,
+                    storage_path: heroImg.dataset.storagePath,
+                    prompt: heroImg.dataset.prompt,
+                    alt_text: document.getElementById("heroAltText").value,
+                    provider: heroImg.dataset.provider || "",
+                };
+            }
+            blog.hero = hero;
+            const conclusion = JSON.parse(JSON.stringify(initialConclusion));
+            conclusion.paragraphs = collectEntries(
+                document.querySelector('[data-entry-list="conclusion_paragraphs"]')
+            ).map(entry => entry.text);
+            conclusion.image = {
+                ...(conclusion.image || {}),
+                alt_text: document.getElementById("conclusionAltText").value,
+            };
+            blog.conclusion = conclusion;
 
             document
-                .getElementById("imageModal")
+                .querySelectorAll(".chapter-card")
+                .forEach(card => {
+
+                    const chapterId = card.dataset.chapter;
+
+                    const initialChapter = INITIAL_BLOG_DATA.chapters.find(
+                        item => String(item.id) === chapterId
+                    ) || {};
+                    const title =
+                        card.querySelector(".chapter-title").value;
+                    const purpose =
+                        card.querySelector(".chapter-purpose").value;
+
+                    const paragraphs = [];
+
+                    card.querySelectorAll(".chapter-paragraph")
+                        .forEach(p => {
+
+                            if (p.value.trim()) {
+                                paragraphs.push(p.value.trim());
+                            }
+
+                        });
+
+                    let bullets = [];
+
+                    const bulletArea =
+                        card.querySelector(".chapter-bullets");
+
+                    if (bulletArea) {
+
+                        bullets = bulletArea.value
+                            .split("\n")
+                            .map(x => x.trim())
+                            .filter(Boolean);
+
+                    }
+
+                    const img = card.querySelector(".chapter-image");
+
+                    const chapterData = {
+                        id: chapterId,
+                        title,
+                        purpose,
+                        paragraphs,
+                        bullet_points: bullets,
+                    };
+                    chapterContentFields.forEach(field => {
+                        const container = card.querySelector(`[data-entry-list="${field}"]`);
+                        chapterData[field] = field === "tables"
+                            ? collectTables(container)
+                            : collectEntries(container);
+                    });
+                    chapterListFields.forEach(field => {
+                        chapterData[field] = readLines(
+                            card.querySelector(`.chapter-list[data-field="${field}"]`).value
+                        );
+                    });
+
+                    chapterData.image = JSON.parse(
+                        JSON.stringify(initialChapter.image || {})
+                    );
+                    if (img) {
+                        chapterData.image = {
+                            ...chapterData.image,
+                            path: img.src,
+                            storage_path: img.dataset.storagePath,
+                            prompt: img.dataset.prompt,
+                            alt_text: card.querySelector(".chapter-image-alt").value,
+                            provider: img.dataset.provider || "",
+                        };
+                    }
+                    blog.chapters.push(chapterData);
+
+                });
+
+            return blog;
+
+        }
+
+        /* ==========================================
+           Save
+        ========================================== */
+
+        async function saveBlog() {
+
+            try {
+
+                const response = await fetch(
+
+                    `/blogs/${BLOG_ID}/update/`,
+
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type": "application/json",
+
+                            "X-CSRFToken": getCSRFToken(),
+
+                        },
+
+                        credentials: "same-origin",
+
+                        body: JSON.stringify(
+
+                            collectBlogData()
+
+                        ),
+
+                    }
+
+                );
+
+                const result =
+
+                    await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+
+                        result.message ||
+
+                        "Save failed."
+
+                    );
+
+                }
+
+                showToast(
+
+                    "Blog saved successfully."
+
+                );
+
+            }
+
+            catch (error) {
+
+                console.error(error);
+
+                showToast(
+
+                    error.message,
+
+                    false
+
+                );
+
+            }
+
+        }
+
+        /* ==========================================
+           Save Buttons
+        ========================================== */
+
+        document
+
+            .getElementById("saveButton")
+
+            .addEventListener(
+
+                "click",
+
+                saveBlog
+
+            );
+
+        document
+
+            .getElementById("saveBottom")
+
+            .addEventListener(
+
+                "click",
+
+                saveBlog
+
+            );
+
+        /* ==========================================
+           Hero Image
+        ========================================== */
+        document
+            .querySelector(".regenerate-hero")
+            .addEventListener("click", function () {
+
+                const button = this;
+
+                setLoading(button, "Generating...");
+                currentLoadingButton = button;
+
+                const heroImage = document.querySelector(".hero-image");
+                currentImage = heroImage;
+
+                const paragraphs = [];
+
+                document
+                    .querySelectorAll(".chapter-paragraph")
+                    .forEach(p => paragraphs.push(p.value));
+
+                const preview =
+                    document.getElementById("previewImage");
+
+                preview.classList.add("hidden");
+
+                document
+                    .getElementById("imageLoading")
+                    .classList.remove("hidden");
+
+                // Open the modal immediately so the spinner is visible
+                document
+                    .getElementById("imageModal")
+                    .classList.remove("hidden");
+
+                fetch("/blogs/regenerate/image/", {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type": "application/json",
+
+                        "X-CSRFToken": getCSRFToken(),
+
+                    },
+
+                    body: JSON.stringify({
+
+                        paragraphs,
+
+                        generation_uuid: "{{ blog.generation_uuid }}",
+
+                        image_name: "hero",
+
+                    })
+
+                })
+
+                    .then(async response => {
+                        const data = await response.json();
+                        if (!response.ok || !data.success || !data.image) {
+                            throw new Error(
+                                data.message || "Failed to regenerate image."
+                            );
+                        }
+                        return data;
+                    })
+
+                    .then(data => {
+
+                        generatedImage = data.image;
+
+                        preview.onload = function () {
+
+                            document
+                                .getElementById("imageLoading")
+                                .classList.add("hidden");
+
+                            preview.classList.remove("hidden");
+
+                        };
+
+                        preview.src = data.image.path;
+
+                    })
+
+                    .catch(err => {
+
+                        console.error(err);
+
+                        document
+                            .getElementById("imageModal")
+                            .classList.add("hidden");
+
+                        stopLoading(currentLoadingButton);
+
+                        currentLoadingButton = null;
+
+                        showToast(err.message || "Failed to regenerate hero image.", false);
+
+                    });
+
+            });
+        /* ==========================================
+           Entire Blog
+        ========================================== */
+
+        /* ==========================================
+           Entire Blog
+        ========================================== */
+
+        const regenerateModal =
+            document.getElementById(
+                "regenerateBlogModal"
+            );
+
+        document
+            .getElementById("regenerateBlog")
+            .addEventListener("click", () => {
+
+                regenerateModal.classList.remove("hidden");
+
+            });
+
+        document
+            .getElementById("cancelRegenerateBlog")
+            .addEventListener("click", () => {
+
+                regenerateModal.classList.add("hidden");
+
+            });
+
+        document
+            .getElementById("confirmRegenerateBlog")
+            .addEventListener("click", async () => {
+
+                regenerateModal.classList.add("hidden");
+
+                const button =
+                    document.getElementById("regenerateBlog");
+
+                setLoading(
+                    button,
+                    "Regenerating..."
+                );
+
+                try {
+
+                    const response = await fetch(
+
+                        "/blogs/regenerate/blog/",
+
+                        {
+
+                            method: "POST",
+
+                            headers: {
+
+                                "Content-Type": "application/json",
+
+                                "X-CSRFToken": getCSRFToken(),
+
+                            },
+
+                            body: JSON.stringify({
+
+                                blog_id: BLOG_ID,
+
+                            }),
+
+                        }
+
+                    );
+
+                    const data =
+                        await response.json();
+
+                    if (!response.ok || !data.success) {
+
+                        throw new Error(
+
+                            data.message ||
+
+                            "Regeneration failed."
+
+                        );
+
+                    }
+
+                    showToast(
+                        "✅ Entire blog regenerated successfully."
+                    );
+
+                    setTimeout(() => {
+
+                        location.reload();
+
+                    }, 1200);
+
+                }
+
+                catch (error) {
+
+                    console.error(error);
+
+                    stopLoading(button);
+
+                    showToast(
+
+                        error.message,
+
+                        false
+
+                    );
+
+                }
+
+            });
+
+        /* ==========================================
+           Chapter Images
+        ========================================== */
+
+        document
+            .querySelectorAll(".regenerate-image")
+            .forEach(button => {
+
+                button.addEventListener("click", () => {
+
+                    const card = button.closest(".chapter-card");
+
+                    const img = card.querySelector(".chapter-image");
+
+                    currentImage = img;
+
+                    const paragraphs = [];
+
+                    card
+                        .querySelectorAll(".chapter-paragraph")
+                        .forEach(p => {
+
+                            paragraphs.push(p.value);
+
+                        });
+
+                    setLoading(button, "Generating...");
+                    currentLoadingButton = button;
+
+                    // Show spinner modal immediately
+                    const preview =
+                        document.getElementById("previewImage");
+
+                    preview.classList.add("hidden");
+
+                    document
+                        .getElementById("imageLoading")
+                        .classList.remove("hidden");
+
+                    document
+                        .getElementById("imageModal")
+                        .classList.remove("hidden");
+
+                    fetch("/blogs/regenerate/image/", {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type": "application/json",
+
+                            "X-CSRFToken": getCSRFToken(),
+
+                        },
+
+                        body: JSON.stringify({
+
+                            paragraphs,
+
+                            generation_uuid: "{{ blog.generation_uuid }}",
+
+                            image_name: "chapter_" + card.dataset.chapter,
+
+                        })
+
+                    })
+
+                        .then(async response => {
+                            const data = await response.json();
+                            if (!response.ok || !data.success || !data.image) {
+                                throw new Error(
+                                    data.message || "Failed to regenerate image."
+                                );
+                            }
+                            return data;
+                        })
+
+                        .then(data => {
+
+                            generatedImage = data.image;
+
+                            preview.onload = function () {
+
+                                document
+                                    .getElementById("imageLoading")
+                                    .classList.add("hidden");
+
+                                preview.classList.remove("hidden");
+
+                            };
+
+                            preview.src = data.image.path;
+
+                        })
+
+                        .catch(err => {
+
+                            console.error(err);
+
+                            document
+                                .getElementById("imageModal")
+                                .classList.add("hidden");
+
+                            stopLoading(currentLoadingButton);
+
+                            currentLoadingButton = null;
+
+                            showToast(err.message || "Failed to regenerate image.", false);
+
+                        });
+
+                });
+
+            });
+        document.getElementById("acceptImage").onclick = function () {
+
+            if (!generatedImage) {
+                showToast("No generated image to accept.", false);
+                return;
+            }
+
+            if (!currentImage && currentLoadingButton &&
+                currentLoadingButton.classList.contains("regenerate-hero")) {
+                const placeholder = document.querySelector(
+                    ".hero-image-placeholder"
+                );
+                if (placeholder) {
+                    currentImage = document.createElement("img");
+                    currentImage.className =
+                        "hero-image block mx-auto max-h-[60vh] max-w-full rounded-xl border object-contain sm:max-h-[480px]";
+                    placeholder.replaceWith(currentImage);
+                }
+            }
+
+            if (!currentImage) {
+                showToast("Could not find the image to replace.", false);
+                return;
+            }
+
+            currentImage.src = generatedImage.path;
+            currentImage.dataset.storagePath = generatedImage.storage_path || "";
+            currentImage.dataset.prompt = generatedImage.prompt || "";
+            currentImage.dataset.provider = generatedImage.provider || "";
+            currentImage.alt = generatedImage.alt_text || "";
+            if (currentLoadingButton && currentLoadingButton.classList.contains("regenerate-hero")) {
+                document.getElementById("heroAltText").value = generatedImage.alt_text || "";
+            } else if (currentLoadingButton) {
+                const chapterCard = currentLoadingButton.closest(".chapter-card");
+                const altField = chapterCard && chapterCard.querySelector(".chapter-image-alt");
+                if (altField) {
+                    altField.value = generatedImage.alt_text || "";
+                }
+            }
+
+            document.getElementById("imageModal").classList.add("hidden");
+            document
+                .getElementById("previewImage")
+                .classList.add("hidden");
+
+            document
+                .getElementById("imageLoading")
+                .classList.remove("hidden");
+            stopLoading(currentLoadingButton);
+
+            currentLoadingButton = null;
+        };
+        /* ==========================================
+           Paragraph
+        ========================================== */
+
+        document
+            .querySelectorAll(".regenerate-paragraph")
+            .forEach(button => {
+
+                button.addEventListener("click", () => {
+
+                    const textarea = button
+                        .closest(".paragraph-block")
+                        .querySelector(".chapter-paragraph");
+
+                    currentTextarea = textarea;
+
+                    setLoading(
+                        button,
+                        "Generating..."
+                    );
+                    currentLoadingButton = button;
+                    fetch("/blogs/regenerate/paragraph/", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRFToken": getCSRFToken(),
+                        },
+                        body: JSON.stringify({
+                            paragraph: textarea.value,
+                            chapter_title: button
+                                .closest(".chapter-card")
+                                .querySelector(".chapter-title").value,
+                            tone: document.getElementById("tone").value,
+                            target_audience: document.getElementById("targetAudience").value,
+                        })
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+
+                            if (!data.success) {
+                                throw new Error(data.message || "Failed to regenerate paragraph");
+                            }
+
+                            document.getElementById("newParagraph").value = data.paragraph;
+                            document.getElementById("paragraphModal").classList.remove("hidden");
+
+                        })
+                        .catch(error => {
+
+                            console.error(error);
+
+                            stopLoading(button);
+                            if (currentLoadingButton === button) {
+                                currentLoadingButton = null;
+                            }
+                            showToast(
+                                error.message || "Failed to regenerate paragraph.",
+                                false
+                            );
+
+                        })
+                    /*.finally(() => {
+            
+                        stopLoading(button);
+            
+                    });*/
+
+                });
+
+            });
+
+
+        document.getElementById("cancelParagraph").onclick = function () {
+
+            document
+                .getElementById("paragraphModal")
+                .classList.add("hidden");
+
+            stopLoading(currentLoadingButton);
+            currentLoadingButton = null;
+
+        };
+
+
+        document.getElementById("acceptParagraph").onclick = function () {
+
+            currentTextarea.value =
+                document.getElementById("newParagraph").value;
+
+            document
+                .getElementById("paragraphModal")
+                .classList.add("hidden");
+            stopLoading(currentLoadingButton);
+
+            currentLoadingButton = null;
+            showToast(
+                "Paragraph updated. Click Save Changes to save."
+            );
+
+        };
+        document
+            .getElementById("rejectImage")
+            .onclick = function () {
+
+                document
+                    .getElementById("imageModal")
+                    .classList.add("hidden");
+
+                document
+                    .getElementById("previewImage")
+                    .classList.add("hidden");
+
+                document
+                    .getElementById("imageLoading")
+                    .classList.remove("hidden");
+
+                stopLoading(currentLoadingButton);
+
+                currentLoadingButton = null;
+
+            };
+        /* ==========================================
+           Chapter
+        ========================================== */
+
+        let currentChapter = null;
+        let generatedChapter = null;
+
+        document.querySelectorAll(".regenerate-chapter")
+            .forEach(button => {
+
+                button.addEventListener("click", function () {
+
+                    const btn = this;
+
+
+                    const card = this.closest(".chapter-card");
+
+                    currentChapter = card;
+
+                    const paragraphs = [];
+
+                    card.querySelectorAll(".chapter-paragraph")
+                        .forEach(p => paragraphs.push(p.value));
+
+                    const bulletArea = card.querySelector(".chapter-bullets");
+                    const bullets = bulletArea
+                    ? bulletArea.value.split("\n").filter(Boolean)
+                    : [];
+
+                    setLoading(
+                        this,
+                        "Generating..."
+                    );
+                    currentLoadingButton = this;
+                    fetch("/blogs/regenerate/chapter/", {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRFToken": getCSRFToken(),
+                        },
+
+                        body: JSON.stringify({
+
+                            title: card.querySelector(".chapter-title").value,
+
+                            paragraphs,
+
+                            bullet_points: bullets,
+
+                            tone: document.getElementById("tone").value,
+
+                            target_audience: document.getElementById("targetAudience").value,
+
+                        })
+
+                    })
+
+                        .then(r => r.json())
+
+                        .then(data => {
+
+                            generatedChapter = data.chapter;
+
+                            document.getElementById("newChapterTitle").value = data.chapter.title;
+
+                            document.getElementById("newChapterParagraphs").value =
+                                data.chapter.paragraphs.join("\n\n");
+
+                            document.getElementById("newChapterBullets").value =
+                                data.chapter.bullet_points.join("\n");
+
+                            document.getElementById("chapterModal")
+                                .classList.remove("hidden");
+
+                        })
+                            .catch(error => {
+                                console.error(error);
+                                stopLoading(currentLoadingButton);
+                                currentLoadingButton = null;
+                                showToast(
+                                    error.message || "Failed to regenerate chapter.",
+                                    false
+                                );
+                            });
+
+                });
+
+            });
+        document.getElementById("acceptChapter").onclick = function () {
+
+            currentChapter.querySelector(".chapter-title").value =
+                generatedChapter.title;
+
+            const paras =
+                currentChapter.querySelectorAll(".chapter-paragraph");
+
+            generatedChapter.paragraphs.forEach((p, i) => {
+
+                if (paras[i])
+                    paras[i].value = p;
+
+            });
+
+            const bulletArea = currentChapter.querySelector(".chapter-bullets");
+            if (bulletArea) {
+                bulletArea.value = generatedChapter.bullet_points.join("\n");
+            }
+
+            document
+                .getElementById("chapterModal")
                 .classList.add("hidden");
 
             stopLoading(currentLoadingButton);
@@ -1351,313 +2064,39 @@ document
             currentLoadingButton = null;
 
             showToast(
-                "Failed to regenerate image.",
-                false
+                "Chapter updated. Click Save Changes."
             );
 
-        });
+        };
 
-    });
-
-});
-document.getElementById("acceptImage").onclick = function () {
-
-    console.log(currentImage);
-    console.log(generatedImage);
-
-    currentImage.src = generatedImage.path;
-
-    document.getElementById("imageModal").classList.add("hidden");
-    document
-    .getElementById("previewImage")
-    .classList.add("hidden");
-
-    document
-    .getElementById("imageLoading")
-    .classList.remove("hidden");
-    stopLoading(currentLoadingButton);
-
-    currentLoadingButton = null;
-};
-/* ==========================================
-   Paragraph
-========================================== */
-
-document
-.querySelectorAll(".regenerate-paragraph")
-.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        const textarea = button
-            .closest(".paragraph-block")
-            .querySelector(".chapter-paragraph");
-
-        currentTextarea = textarea;
-
-        setLoading(
-    button,
-    "Generating..."
-);
-        currentLoadingButton = button;
-        fetch("/blogs/regenerate/paragraph/", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "X-CSRFToken": getCSRFToken(),
-            },
-            body: JSON.stringify({
-                paragraph: textarea.value,
-                chapter_title: button
-                    .closest(".chapter-card")
-                    .querySelector(".chapter-title").value,
-                tone: document.getElementById("tone").value,
-                target_audience: document.getElementById("targetAudience").value,
-            })
-        })
-        .then(response => response.json())
-        .then(data => {
-
-            generatedImage = data.image;
-
-            const preview =
-                document.getElementById("previewImage");
-
-            
+        document.getElementById("cancelChapter").onclick = function () {
 
             document
-            .getElementById("imageLoading")
-            .classList.remove("hidden");
-            preview.classList.add("hidden");
-
-            preview.onload = function(){
-
-                document
-                .getElementById("imageLoading")
+                .getElementById("chapterModal")
                 .classList.add("hidden");
 
-                preview.classList.remove("hidden");
+            stopLoading(currentLoadingButton);
 
-            };
+            currentLoadingButton = null;
 
-            preview.src = data.image.path;
+        };
+        document.addEventListener(
+            "keydown",
+            function (e) {
 
-            document
-            .getElementById("imageModal")
-            .classList.remove("hidden");
+                if (
+                    (e.ctrlKey || e.metaKey) &&
+                    e.key.toLowerCase() === "s"
+                ) {
 
-        })
-        .catch(error => {
+                    e.preventDefault();
 
-            console.error(error);
+                    saveBlog();
 
-            showToast("Failed to regenerate paragraph", false);
+                }
 
-        })
-        /*.finally(() => {
+            }
+        );
+    </script>
 
-            stopLoading(button);
-
-        });*/
-
-    });
-
-});
-
-
-document.getElementById("cancelParagraph").onclick = function () {
-
-    document
-        .getElementById("paragraphModal")
-        .classList.add("hidden");
-
-};
-
-
-document.getElementById("acceptParagraph").onclick = function () {
-
-    currentTextarea.value =
-        document.getElementById("newParagraph").value;
-
-    document
-        .getElementById("paragraphModal")
-        .classList.add("hidden");
-    stopLoading(currentLoadingButton);
-
-    currentLoadingButton = null;
-    showToast(
-        "Paragraph updated. Click Save Changes to save."
-    );
-
-};
-document
-.getElementById("rejectImage")
-.onclick = function(){
-
-    document
-    .getElementById("imageModal")
-    .classList.add("hidden");
-
-    document
-    .getElementById("previewImage")
-    .classList.add("hidden");
-
-    document
-    .getElementById("imageLoading")
-    .classList.remove("hidden");
-
-    stopLoading(currentLoadingButton);
-
-    currentLoadingButton = null;
-
-};
-/* ==========================================
-   Chapter
-========================================== */
-
-let currentChapter = null;
-let generatedChapter = null;
-
-document.querySelectorAll(".regenerate-chapter")
-.forEach(button=>{
-
-button.addEventListener("click", function () {
-
-    const btn = this;
-
-    
-const card=this.closest(".chapter-card");
-
-currentChapter=card;
-
-const paragraphs=[];
-
-card.querySelectorAll(".chapter-paragraph")
-.forEach(p=>paragraphs.push(p.value));
-
-const bullets=card.querySelector(".chapter-bullets")
-.value
-.split("\n")
-.filter(Boolean);
-
-setLoading(
-    this,
-    "Generating..."
-);
-currentLoadingButton = this;
-fetch("/blogs/regenerate/chapter/",{
-
-method:"POST",
-
-headers:{
-"Content-Type":"application/json",
-"X-CSRFToken":getCSRFToken(),
-},
-
-body:JSON.stringify({
-
-title:card.querySelector(".chapter-title").value,
-
-paragraphs,
-
-bullet_points:bullets,
-
-tone:document.getElementById("tone").value,
-
-target_audience:document.getElementById("targetAudience").value,
-
-})
-
-})
-
-.then(r=>r.json())
-
-.then(data=>{
-
-generatedChapter=data.chapter;
-
-document.getElementById("newChapterTitle").value=data.chapter.title;
-
-document.getElementById("newChapterParagraphs").value=
-data.chapter.paragraphs.join("\n\n");
-
-document.getElementById("newChapterBullets").value=
-data.chapter.bullet_points.join("\n");
-
-document.getElementById("chapterModal")
-.classList.remove("hidden");
-
-})
-/*
-.finally(()=>{
-
-stopLoading(btn);
-
-});*/
-
-});
-
-});
-document.getElementById("acceptChapter").onclick=function(){
-
-    currentChapter.querySelector(".chapter-title").value =
-        generatedChapter.title;
-
-    const paras =
-        currentChapter.querySelectorAll(".chapter-paragraph");
-
-    generatedChapter.paragraphs.forEach((p,i)=>{
-
-        if(paras[i])
-            paras[i].value = p;
-
-    });
-
-    currentChapter.querySelector(".chapter-bullets").value =
-        generatedChapter.bullet_points.join("\n");
-
-    document
-    .getElementById("chapterModal")
-    .classList.add("hidden");
-
-    stopLoading(currentLoadingButton);
-
-    currentLoadingButton = null;
-
-    showToast(
-        "Chapter updated. Click Save Changes."
-    );
-
-};
-
-document.getElementById("cancelChapter").onclick=function(){
-
-    document
-    .getElementById("chapterModal")
-    .classList.add("hidden");
-
-    stopLoading(currentLoadingButton);
-
-    currentLoadingButton = null;
-
-};
-document.addEventListener(
-    "keydown",
-    function(e){
-
-        if(
-            (e.ctrlKey || e.metaKey) &&
-            e.key.toLowerCase() === "s"
-        ){
-
-            e.preventDefault();
-
-            saveBlog();
-
-        }
-
-    }
-);
-</script>
-
-{% endblock %}
+    {% endblock %}
